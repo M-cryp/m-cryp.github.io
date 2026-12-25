@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohammed Mohsen</title>
+<meta name="description" content="Backend-focused software engineering student in Cairo. Projects in Python, SQL and C++, with live demos you can run in the page.">
+<meta property="og:title" content="Mohammed Mohsen">
+<meta property="og:description" content="Software that holds when two people click at once. Python, SQL and C++ projects with live demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m-cryp.github.io/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+<style>
+/* Looks: chrome is the default; the others come from the "theme" command */
+:root{color-scheme:dark;--bg:#000;--ink:#eef1f4;--dim:#98a1ab;--line:#2a3036;--hi:#7fe3f2;--bad:#ff7d70;--field:#0d1013}
+:root[data-look=paper]{color-scheme:light;--bg:#fff;--ink:#0a0c0e;--dim:#59626b;--line:#ccd2d8;--hi:#066a7d;--bad:#bf2c1b;--field:#f0f2f4}
+:root[data-look=nile]{--bg:#04312f;--ink:#f6ecd0;--dim:#a9bfae;--line:#1f5753;--hi:#f0c25e;--bad:#ff9a86;--field:#0a3d3a}
+:root[data-look=redline]{--bg:#9c0f08;--ink:#fff;--dim:#ffc9c2;--line:#c9473d;--hi:#ffe27a;--bad:#ffe27a;--field:#860b05}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 "Martian Mono",ui-monospace,Menlo,Consolas,monospace;font-stretch:75%;overflow-x:clip;padding-bottom:58px}
+h1,h2{font-weight:700;font-stretch:112.5%;line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,50px)}h3{font-size:17px;font-weight:600;font-stretch:100%;margin:0;line-height:1.35}
+p{margin:0;max-width:66ch;text-wrap:pretty}a{color:var(--hi);text-underline-offset:4px}
+button,input,textarea{font:inherit;font-stretch:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;background:none;border:1px solid var(--line);cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true],.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px);border-top:1px solid var(--line)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(28px,4vw,48px)}
+.lead{display:grid;gap:18px}.lead p{color:var(--dim)}.dim{color:var(--dim)}.bad{color:var(--bad)}.hi{color:var(--hi)}.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr)}@media(min-width:960px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.stackv{display:grid;gap:18px;align-content:start}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{height:175svh;position:relative}
+#stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+#tree{position:absolute;inset:0;width:100%;height:100%}
+#top{position:absolute;z-index:2;inset:0 0 auto;padding:10px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+#top b{font-weight:700;font-stretch:112.5%;letter-spacing:-.02em}#top nav{display:flex;gap:clamp(12px,2.4vw,28px)}#top a{color:var(--ink);text-decoration:none;line-height:44px}#top a:hover{text-decoration:underline}
+#front{position:relative;z-index:1;height:100%;padding:64px max(5vw,16px) 74px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;max-width:1500px;margin:auto}
+#say{display:grid;gap:14px;align-content:end}
+#say h1{font-size:clamp(30px,4.3vw,52px)}#say p{max-width:44ch}
+#ed{border-top:1px solid var(--line);padding-top:6px}
+#edtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim)}#edtop button{border:0;padding:0 0 0 14px;color:var(--dim)}#edtop button:hover{color:var(--ink)}
+#code{margin:0;font:inherit;font-stretch:75%;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow:hidden;height:calc(1.6em*8)}
+#code i{font-style:normal;color:var(--dim)}#code em{font-style:normal;color:var(--hi)}
+#caret{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--ink)}
+#sorted{position:absolute;z-index:1;left:0;right:0;bottom:84px;padding:0 max(5vw,16px);display:grid;justify-items:center;text-align:center;opacity:0}
+@media(min-width:900px){#front{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:4vw;align-items:center}
+ #dial{order:2;height:100%}#say{align-content:center;gap:22px}#say h1{font-size:clamp(30px,min(4.3vw,6.6svh),52px)}#ed{margin-top:6px}#code{height:clamp(83px,calc(100svh - 610px),271px)}}
+#top b{white-space:nowrap}@media(max-width:385px){#top{font-size:13px}#top nav{gap:10px}}
+@media(max-width:899px){#stage{min-height:560px}#front{padding-top:56px;padding-bottom:62px;gap:8px}#say{gap:10px}#say h1{font-size:clamp(26px,7.4vw,46px)}#say p{font-size:14px;line-height:1.55}#edtop button{min-height:40px}#code{height:calc(1.6em*4)}}
+@media(prefers-reduced-motion:reduce){#hero{height:auto}}
+</style>
+<header id="hero"><div id="stage">
+  <canvas id="tree" aria-hidden="true"></canvas>
+  <div id="top"><b>Mohammed Mohsen</b><nav aria-label="Sections"><a href="#skybook">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div>
+  <div id="front">
+    <div id="dial"></div>
+    <div id="say">
+      <h1>Software that holds when two people click at once.</h1>
+      <p class="dim">I'm Mohammed, a software engineering student in Cairo, heading into backend with Python, SQL and C++.</p>
+      <div id="ed">
+        <div id="edtop"><span id="file">skybook/backend/models.py</span><button id="pause" type="button">Pause typing</button></div>
+        <pre id="code" aria-hidden="true"></pre>
+      </div>
+    </div>
+  </div>
+  <div id="sorted"><p id="sortedText"></p></div>
+</div></header>
+
+<main>
+<style>
+#race svg{display:block;width:100%;height:430px}#race text{font-size:13px;fill:var(--ink);text-anchor:middle}
+#race .d{fill:var(--dim)}#race .b{fill:var(--bad)}#race .h{fill:var(--hi)}
+#verdict{font-size:17px;font-weight:600;min-height:3.4em}
+#api{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#api li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+#api span:last-child{grid-column:2;font-size:13px}#api b{font-weight:600;overflow-wrap:anywhere}
+@media(min-width:620px){#api li{grid-template-columns:4.2em minmax(0,1fr) minmax(0,17em)}#api span:last-child{grid-column:auto;font-size:14px}}
+@media(min-width:960px){#api li{grid-template-columns:4.2em minmax(0,1fr)}#api span:last-child{grid-column:2;font-size:13px}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600}summary::before{content:"+";color:var(--hi)}details[open] summary::before{content:"–"}
+#tests{list-style:none;margin:0;padding:0 0 18px;columns:2 300px;column-gap:40px;font-size:14px;color:var(--dim)}
+</style>
+<section class="band" id="skybook"><div class="in">
+  <div class="lead"><h2>SkyBook</h2><p>A flight booking system, my individual software engineering project at university. Python and FastAPI on the back, SQLite underneath, plain JavaScript in front, with flights between 80 countries.</p></div>
+  <div class="two">
+    <div class="stackv" id="race">
+      <h3>Two customers, one seat left</h3>
+      <p class="dim">If the server reads the seat count and writes it back later, both customers get a ticket. SkyBook puts the check inside the UPDATE, so the database lets only one through.</p>
+      <div class="row" role="group" aria-label="How the server checks seats"><button type="button" id="mSafe" aria-pressed="true">Check inside the UPDATE</button><button type="button" id="mNaive" aria-pressed="false">Read, then write</button></div>
+      <svg id="seq" role="img" aria-label="Sequence of two booking requests reaching the database"></svg>
+      <p id="verdict" aria-live="polite"></p>
+      <div class="row"><button type="button" class="go" id="send">Send both requests</button></div>
+    </div>
+    <div class="stackv">
+      <h3>What the API answers, depending on who asks</h3>
+      <div class="row" role="group" aria-label="Who is asking" id="who"></div>
+      <ul id="api"></ul>
+    </div>
+  </div>
+  <div>
+    <details><summary>25 of 25 unit tests pass</summary><ul id="tests"></ul></details>
+    <details><summary>How passwords are stored</summary><p class="dim" style="padding-bottom:18px">Each one gets its own random salt and 600,000 rounds of PBKDF2-SHA256, and logins are compared in constant time. The plain password never reaches the database.</p></details>
+  </div>
+</div></section>
+
+<style>
+#erd{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(14px,3vw,40px)}
+#erd svg{position:absolute;inset:0;width:100%;height:100%}#erd line{stroke:var(--line);stroke-width:1.5}#erd line.on{stroke:var(--hi);stroke-width:2.5}
+#erd button{position:relative;background:var(--bg);color:var(--ink);padding:10px 4px;min-height:64px;font-size:13px;line-height:1.35}#erd button.on{border-color:var(--hi);color:var(--hi)}
+#cols{font-size:14px;color:var(--dim);min-height:5.1em}#cols b{color:var(--ink)}
+#sql{width:100%;height:11.5em;resize:vertical;background:var(--field);border:1px solid var(--line);padding:12px;font-size:16px;line-height:1.5;font-stretch:75%}
+@media(min-width:960px){#sql{font-size:14px}}
+#out{min-height:230px}#out table{border-collapse:collapse;font-size:14px;width:100%}#out th,#out td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}#out th{font-weight:600}#out td.n,#out th.n{text-align:right}
+</style>
+<section class="band" id="hotel"><div class="in">
+  <div class="lead"><h2>Hotel Management System</h2><p>A database course project by a team of four: 9 tables normalised to 4NF, 27 queries, and a 6-page Streamlit app on top. This is the project's schema, running in your browser on made-up guests. Query it, change it or try to break it. Reloading resets everything.</p></div>
+  <div class="two">
+    <div class="stackv">
+      <h3>Ask it something</h3>
+      <div class="row" id="presets"></div>
+      <label for="sql" class="dim" style="font-size:14px">SQL, edit it freely</label>
+      <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="row"><button type="button" class="go" id="run">Run query</button></div>
+      <div id="out" class="scroll" aria-live="polite"><p class="dim">Starting the database…</p></div>
+    </div>
+    <div class="stackv">
+      <h3>The tables your query touches</h3>
+      <div id="erd"></div>
+      <p id="cols"></p>
+      <h3 style="margin-top:14px">Try to save bad data</h3>
+      <p class="dim">The rules live in the schema, so no app can skip them.</p>
+      <div class="row" id="breaks"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,56px)}
+#trees svg{display:block;width:100%;height:clamp(240px,34vw,400px)}#trees line{stroke:var(--dim);stroke-width:1.2}#trees circle{fill:var(--ink)}#trees .t line,#trees .t circle{stroke:var(--hi)}#trees .t circle{fill:var(--hi)}
+#trees strong{display:block;font-size:clamp(32px,6vw,68px);font-stretch:112.5%;letter-spacing:-.05em;line-height:1.1}
+input[type=range]{width:100%;height:44px;accent-color:var(--hi)}
+</style>
+<section class="band" id="students"><div class="in">
+  <div class="lead"><h2>Student Management System</h2><p>Student records in C++, stored in an AVL tree: insert, delete and search in O(log n). Student IDs tend to arrive in order, and that turns a plain search tree into one long list. An AVL tree rotates itself back into shape after every insert.</p></div>
+  <div><label for="n">Students added in ID order: <b id="nv"></b></label><input type="range" id="n" min="3" max="63" value="31"></div>
+  <div id="trees">
+    <div><strong id="s1"></strong><p class="dim">steps to reach the newest student in a plain search tree</p><svg id="t1" aria-hidden="true"></svg></div>
+    <div><strong id="s2" class="hi"></strong><p class="dim">steps at most in the AVL tree</p><svg id="t2" aria-hidden="true"></svg></div>
+  </div>
+</div></section>
+
+<style>
+#work dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr)}#work dt{font-weight:600;padding-top:16px;border-top:1px solid var(--line)}#work dd{margin:0;padding:4px 0 18px;color:var(--dim)}
+@media(min-width:620px){#work dl{grid-template-columns:minmax(0,14em) minmax(0,1fr)}#work dt{padding-right:24px}#work dd{border-top:1px solid var(--line);padding-top:16px}}
+</style>
+<section class="band" id="work"><div class="in">
+  <div class="two">
+    <div class="stackv">
+      <h2>A year of live calls at Concentrix</h2>
+      <p>Technical Support Representative (English), 2025 to 2026. Full-time and on-site at Smart Village, Giza.</p>
+      <p class="dim">I took inbound calls from international customers and worked their technical problems from first question to fix. Hard cases went up a tier with complete notes, and every call was documented in the ticketing system.</p>
+      <p class="dim">I explained each fix in clear English to people who weren't technical, often after calming things down first, and met the centre's quality and customer satisfaction standards.</p>
+    </div>
+    <div class="stackv">
+      <h2>Labs</h2>
+      <dl>
+        <dt>SOC analyst lab</dt><dd>Investigated security events in Kibana, rebuilt what the attacker did from the logs, and triaged Windows Defender alerts.</dd>
+        <dt>Linux home lab</dt><dd>Kali and Debian 13 on VMware, with PowerShell for the Windows 11 side.</dd>
+        <dt>Study guide generator</dt><dd>Python scripts that turn course notes into formatted PDFs with ReportLab.</dd>
+        <dt>Network design</dt><dd>A configured topology in Cisco Packet Tracer.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="stackv">
+    <h2>Toolbox</h2>
+    <dl>
+      <dt>Code</dt><dd>Python, C++, SQL</dd>
+      <dt>Backend</dt><dd>FastAPI, REST APIs, SQLite, database design (ERD, normalisation to 4NF)</dd>
+      <dt>Engineering</dt><dd>OOP, data structures and algorithms, UML, unit testing, Agile and Scrum in Jira</dd>
+      <dt>Systems</dt><dd>Linux, Windows, VMware, PowerShell, networking, Git and GitHub</dd>
+      <dt>Languages</dt><dd>Arabic (native), English (professional)</dd>
+      <dt>Studying</dt><dd>B.Sc. Software Engineering at Ahram Canadian University, in progress</dd>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+<style>
+#contact{background:var(--ink);color:var(--bg);border:0}#contact a{color:var(--bg)}#contact h2{max-width:18ch}
+#mail{font-size:clamp(16px,3.3vw,40px);font-weight:700;font-stretch:87%;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.3}
+#contact button{border-color:var(--bg)}#contact .row{align-items:center;gap:8px 26px}#contact .row a{line-height:44px}
+#bar{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line)}
+#bar form{display:flex;align-items:center;gap:10px;padding:0 max(5vw,16px);height:56px}#bar form span{color:var(--hi);font-weight:700}
+#cmd{flex:1;height:44px;background:none;border:0;outline:0;font-size:16px}#cmd::placeholder{color:var(--dim);opacity:1}#bar form:focus-within{box-shadow:inset 0 2px var(--hi)}
+#bar button{border:0;padding:0 0 0 12px;color:var(--dim)}#bar button:hover{color:var(--ink)}
+#log{padding:14px max(5vw,16px);border-bottom:1px solid var(--line);max-height:46svh;overflow:auto;font-size:14px;display:grid;gap:4px 18px}#log[hidden]{display:none}
+#log .c{display:grid;grid-template-columns:9em minmax(0,1fr);gap:0 14px;align-items:center}#log .c button{text-align:left;color:var(--hi);padding:0}
+</style>
+<footer class="band" id="contact"><div class="in">
+  <h2>Hiring for backend or technical support? Write to me.</h2>
+  <a id="mail" href="mailto:mohsenmohammed937@gmail.com">mohsenmohammed937@gmail.com</a>
+  <div class="row"><button type="button" id="copy">Copy email</button><a href="https://github.com/M-cryp">GitHub, M-cryp</a><a href="https://linkedin.com/in/mohammed-mohsen-5380b72b7">LinkedIn, mohammed-mohsen</a></div>
+</div></footer>
+
+<div id="bar">
+  <div id="log" role="log" hidden></div>
+  <form id="cli"><span aria-hidden="true">›</span><input id="cmd" aria-label="Command" placeholder="Type, or try help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" id="look">Theme</button><button type="button" id="help">Help</button></form>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- AVL tree, shared by the hero and the student section ---------- */
+const H=n=>n?n.h:0;
+class AVL{
+  constructor(){this.root=null;this.size=0}
+  fix(n){n.h=1+Math.max(H(n.l),H(n.r));return n}
+  right(y){const x=y.l;y.l=x.r;x.r=y;this.fix(y);return this.fix(x)}
+  left(x){const y=x.r;x.r=y.l;y.l=x;this.fix(x);return this.fix(y)}
+  put(k,n=this.root,top=true){
+    let r;
+    if(!n){this.size++;r={k,l:null,r:null,h:1}}
+    else if(k===n.k)r=n;
+    else{
+      if(k<n.k)n.l=this.put(k,n.l,false);else n.r=this.put(k,n.r,false);
+      this.fix(n);const b=H(n.l)-H(n.r);r=n;
+      if(b>1){if(H(n.l.l)<H(n.l.r))n.l=this.left(n.l);r=this.right(n)}
+      else if(b<-1){if(H(n.r.r)<H(n.r.l))n.r=this.right(n.r);r=this.left(n)}
+    }
+    if(top)this.root=r;return r}
+  walk(f,n=this.root,d=0,p=null){if(!n)return;this.walk(f,n.l,d+1,n);f(n,d,p);this.walk(f,n.r,d+1,n)}
+  path(k){const a=[];let n=this.root;while(n){a.push(n.k);if(k===n.k)break;n=k<n.k?n.l:n.r}return a}
+}
+
+/* ---------- Hero: every character typed is a key in the tree ---------- */
+const cv=$('tree'),cx=cv.getContext('2d'),stage=$('stage'),hero=$('hero');
+let tree=new AVL,N=new Map,packets=[],W=0,Ht=0,D={x:0,y:0,R:100},col={},mx=0,my=0,tx=0,ty=0,P=0,on=true;
+const paint=()=>{col={ink:css('--ink'),dim:css('--dim'),line:css('--line'),hi:css('--hi'),bg:css('--bg')}};
+function size(){
+  const s=stage.getBoundingClientRect(),d=$('dial').getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);
+  W=s.width;Ht=s.height;cv.width=W*q;cv.height=Ht*q;cx.setTransform(q,0,0,q,0,0);
+  const wide=W>=900,m=Math.min(d.width,d.height)/2;
+  D={x:d.left-s.left+d.width/2,y:d.top-s.top+d.height/2,R:m*(wide?.68:.76)};D.tick=m-D.R-(wide?26:14);scroll()}
+function layout(){
+  let i=0;const n=tree.size,deep=Math.max(4,H(tree.root)-1);
+  tree.walk((t,d,p)=>{const o=N.get(t.k);o.ta=((i+++.5)/n*2-1)*Math.PI;o.tr=d/deep*.86;o.p=p&&p.k})}
+function feed(ch,from,quiet){
+  if(ch===' ')ch='␣';if(!ch.trim()||ch.length>1&&ch!=='␣')return;
+  tree.put(ch);const path=tree.path(ch),up=N.get(path[path.length-2]);
+  if(!N.has(ch))N.set(ch,{k:ch,c:0,g:0,a:up?up.a:0,r:up?up.r:0,v:0});
+  const o=N.get(ch);layout();
+  if(quiet){o.c++;o.a=o.ta;o.r=o.tr;o.v=1;return}
+  o.c++;if(from&&packets.length<40)packets.push({ch,path,from,t:0})}
+function fresh(){tree=new AVL;N=new Map;packets=[]}
+
+let G;                                  /* geometry of this frame */
+function frameGeo(){
+  const e=P*P*(3-2*P),k=Math.max(1-e,.0006),L=W*(W<700?.93:.88);
+  G={e,k,Rb:lerp(D.R,L/6.2832,e),x:lerp(D.x,W/2,e),top:lerp(D.y-D.R,Ht*.47,e),in:lerp(1,Ht*.3/D.R,e),tick:lerp(D.tick,Ht*.24,e),s:Math.sin(tx*(1-e)),c:Math.sin(ty*(1-e))}}
+function at(r,a){                       /* r: 0 centre, 1 rim. Scrolling unrolls the circle into a line */
+  const o=(r-1)*D.R*(r<1?G.in:1),q=G.Rb/G.k,f=a*G.k;
+  let x=(q+o)*Math.sin(f),y=G.top+q-(q+o)*Math.cos(f)-lerp(D.y,Ht*.47,G.e);
+  const z=1/(1+(x*G.c+y*G.s)/900);
+  return[G.x+x*z,lerp(D.y,Ht*.47,G.e)+y*z]}
+const lineTo=(p,m)=>m?cx.moveTo(p[0],p[1]):cx.lineTo(p[0],p[1]);
+let last=0;
+function draw(now){
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  tx+=(my*.34-tx)*Math.min(1,dt*4);ty+=(mx*.34-ty)*Math.min(1,dt*4);frameGeo();
+  const ease=calm?1:1-Math.exp(-dt*9);
+  for(const o of N.values()){o.a+=(o.ta-o.a)*ease;o.r+=(o.tr-o.r)*ease;o.v+=(1-o.v)*ease;o.g*=Math.exp(-dt*3.2)}
+  cx.clearRect(0,0,W,Ht);cx.lineCap='butt';
+  const deep=Math.max(4,H(tree.root)-1);
+  cx.strokeStyle=col.line;cx.lineWidth=1;cx.globalAlpha=.75;                       /* one ring per level */
+  for(let d=1;d<=deep;d++){cx.beginPath();for(let i=0;i<=90;i++)lineTo(at(d/deep*.86,(i/45-1)*Math.PI),!i);cx.stroke()}
+  cx.globalAlpha=1;cx.strokeStyle=col.dim;cx.beginPath();for(let i=0;i<=120;i++)lineTo(at(1.0,(i/60-1)*Math.PI),!i);cx.stroke();
+  for(const o of N.values()){                                                       /* node to rim */
+    cx.globalAlpha=.16*o.v+.5*o.g;cx.strokeStyle=o.g>.15?col.hi:col.dim;cx.lineWidth=1;cx.beginPath();lineTo(at(o.r,o.a),1);lineTo(at(1,o.a));cx.stroke()}
+  for(const o of N.values()){const p=N.get(o.p);if(!p)continue;                     /* branches */
+    const m=(p.r+o.r)/2,a=at(p.r,p.a),b=at(m,p.a),c=at(m,o.a),d=at(o.r,o.a);
+    cx.globalAlpha=o.v*(.62+.38*o.g);cx.strokeStyle=o.g>.12?col.hi:col.ink;cx.lineWidth=1.1+o.g*1.8;cx.beginPath();cx.moveTo(...a);cx.bezierCurveTo(...b,...c,...d);cx.stroke()}
+  const fs=W<900?10:13,cw=6.2832*G.Rb/Math.max(N.size,1);
+  cx.textAlign='center';cx.textBaseline='middle';cx.font=`600 condensed ${fs}px "Martian Mono",monospace`;
+  for(const o of N.values()){
+    const p=at(o.r,o.a),s=(W<900?1.5:2.4)+o.g*(W<900?1.6:3.2);cx.globalAlpha=o.v;cx.fillStyle=o.g>.12?col.hi:col.ink;cx.fillRect(p[0]-s,p[1]-s,s*2,s*2);
+    const lab=(W<900?8:16)/D.R,t=at(1+lab,o.a);if(cw>fs*.6)cx.fillText(o.k,t[0],t[1]);
+    const len=Math.min(G.tick,3+Math.sqrt(o.c)*G.tick*.2)*(1+.12*o.g),b0=at(1+lab*1.9,o.a),b1=at(1+lab*1.9+len/D.R,o.a);   /* how often it was typed */
+    cx.globalAlpha=o.v*(.55+.45*o.g);cx.strokeStyle=cx.fillStyle;cx.lineWidth=clamp(cw*.34,2,8);cx.setLineDash([2,2.5]);cx.beginPath();cx.moveTo(...b0);cx.lineTo(...b1);cx.stroke();cx.setLineDash([])}
+  cx.font=`700 condensed ${fs+3}px "Martian Mono",monospace`;cx.fillStyle=col.hi;
+  packets=packets.filter(p=>{
+    p.t+=dt;const fly=.34,hop=.085,h=(p.t-fly)/hop,pt=k=>{const o=N.get(k);return o?at(o.r,o.a):at(0,0)};let q;
+    if(h<0){const u=p.t/fly,e=u*u*(3-2*u),r=pt(p.path[0]);q=[lerp(p.from[0],r[0],e),lerp(p.from[1],r[1],e)-Math.sin(u*3.14)*46]}
+    else{const i=Math.floor(h),a=p.path[i],b=p.path[i+1],o=N.get(a);if(o)o.g=Math.max(o.g,b?.75:1);if(!b)return false;
+      const A=pt(a),B=pt(b),u=h-i;q=[lerp(A[0],B[0],u),lerp(A[1],B[1],u)]}
+    cx.globalAlpha=1;cx.fillText(p.ch,q[0],q[1]);return true});
+  cx.globalAlpha=1}
+function loop(t){if(on&&!document.hidden)draw(t);requestAnimationFrame(loop)}
+function scroll(){
+  const room=hero.offsetHeight-Ht;P=room>40?clamp((scrollY-hero.offsetTop)/(room*.92)):0;on=scrollY<hero.offsetTop+hero.offsetHeight;
+  $('front').style.opacity=clamp(1-P*2.6);$('front').style.visibility=P>.4?'hidden':'';$('sorted').style.opacity=clamp((P-.72)*4);
+  if(P>.5)$('sortedText').textContent=`Unrolled, the tree reads in sorted order: ${tree.size} different characters, and any of them is at most ${H(tree.root)} steps away.`}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',size);
+addEventListener('pointermove',e=>{if(calm||e.pointerType==='touch')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+
+/* ---------- The code being typed, from the two projects below ---------- */
+const FILES=[['skybook/backend/models.py',`def reserveSeat(self):
+    # The condition is inside the UPDATE, so
+    # two customers can't take the last seat
+    result = database.execute(
+        "UPDATE flights "
+        "SET availableSeats = availableSeats - 1 "
+        "WHERE flightId = ? AND availableSeats > 0",
+        (self._flightId,))
+    if result.rowcount == 0:
+        return False
+    self._availableSeats -= 1
+    return True`],['skybook/backend/main.py',`@app.post("/api/flights/{flightId}/book")
+def bookFlight(flightId: int,
+               customer=Depends(currentCustomer)):
+    flight = findFlight(flightId)
+    if flight is None:
+        raise HTTPException(404, "Flight not found")
+    booking = customer.bookFlight(flight)
+    if booking is None:
+        raise HTTPException(409,
+            "No seats left on this flight")
+    return bookingToJson(booking)`],['hotel/schema.sql',`-- Resolves the M:N between Reservation and Room
+CREATE TABLE Reservation_Room (
+  Reservation_ID   INTEGER NOT NULL
+    REFERENCES Reservation(Reservation_ID)
+    ON DELETE CASCADE,
+  Room_ID          INTEGER NOT NULL
+    REFERENCES Room(Room_ID),
+  Number_Of_Guests INTEGER
+    CHECK (Number_Of_Guests > 0),
+  CONSTRAINT uq_res_room
+    UNIQUE (Reservation_ID, Room_ID)
+);`]];
+let fi=0,pos=0,typing=!calm,timer;
+const tint=s=>esc(s).replace(/(^|\n)(\s*)((?:#|--) [^\n]*)|(&#34;[^\n]*?&#34;)|\b(def|return|if|is|raise|None|False|True|CREATE|TABLE|NOT|NULL|REFERENCES|ON|DELETE|CASCADE|CHECK|CONSTRAINT|UNIQUE|INTEGER)\b/g,(m,a,b,c,q)=>c?a+b+'<i>'+c+'</i>':q?q:'<em>'+m+'</em>');
+function show(){const t=FILES[fi][1];$('file').textContent=FILES[fi][0];$('code').innerHTML=tint(t.slice(0,pos))+'<span id="caret"></span>';$('code').scrollTop=9999}
+function type(){
+  const t=FILES[fi][1];
+  if(!typing||!on||document.hidden||P>.3){timer=setTimeout(type,300);return}
+  if(pos>=t.length){timer=setTimeout(()=>{fi=(fi+1)%FILES.length;pos=0;fresh();type()},3200);return}
+  let ch=t[pos++];if(ch==='\n')while(t[pos]===' ')pos++;
+  show();
+  if(ch!=='\n'){const c=$('caret').getBoundingClientRect(),s=stage.getBoundingClientRect();feed(ch,[c.left-s.left,c.top-s.top+8])}
+  timer=setTimeout(type,ch==='\n'?260:ch===' '?95:45+Math.random()*60)}
+$('pause').onclick=()=>{typing=!typing;$('pause').textContent=typing?'Pause typing':'Resume typing'};
+pos=calm?FILES[0][1].length:FILES[0][1].indexOf('    if result');
+for(const c of FILES[0][1].slice(0,pos))if(c!=='\n')feed(c,null,true);
+if(calm)$('pause').hidden=true;
+paint();show();size();requestAnimationFrame(loop);timer=setTimeout(type,900);
+document.fonts&&document.fonts.ready.then(size);
+
+/* ---------- SkyBook: the race for the last seat ---------- */
+const RACE={safe:{steps:[['A','D','UPDATE if > 0'],['B','D','UPDATE if > 0'],['D','A','1 row changed'],['D','B','0 rows changed']],seats:[[0,'1 seat'],[1,'0 seats']],end:['200 Confirmed','409 No seats left'],
+  say:'One seat, one ticket. The second customer gets a clear answer instead of a double booking.'},
+ naive:{steps:[['A','D','Read seats'],['B','D','Read seats'],['D','A','1 left'],['D','B','1 left'],['A','D','Write 0'],['B','D','Write 0']],seats:[[0,'1 seat'],[5,'0 seats']],end:['200 Confirmed','200 Confirmed'],
+  say:'One seat, two tickets. Both customers were told yes, and one of them will be standing at the gate.'}};
+let mode='safe',rt=99,raf;
+function seq(){
+  const s=$('seq'),w=s.clientWidth||320,h=430,r=RACE[mode],X={A:Math.max(54,w*.13),D:w/2,B:w-Math.max(54,w*.13)},n=r.steps.length,y0=74,gap=(h-y0-62)/n;
+  let o=`<text x="${X.A}" y="18">Customer A</text><text x="${X.B}" y="18">Customer B</text><text x="${X.D}" y="18">Database</text>`;
+  for(const k of'ADB')o+=`<line x1="${X[k]}" x2="${X[k]}" y1="${k==='D'?58:30}" y2="${h-46}" stroke="var(--line)" stroke-width="1.5"/>`;
+  r.steps.forEach(([a,b,l],i)=>{const p=clamp(rt-i);if(!p)return;
+    const y=y0+i*gap+18,x1=X[a],x2=lerp(X[a],X[b],p),dir=Math.sign(X[b]-X[a]),c=l[0]==='0'?'var(--bad)':a==='D'?'var(--hi)':'var(--ink)';
+    o+=`<line x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="1.8"/><path d="M${x2} ${y}l${-9*dir} -5v10z" fill="${c}"/><text x="${(X[a]+X[b])/2}" y="${y-9}" class="${l[0]==='0'?'b':a==='D'?'h':''}">${esc(l)}</text>`});
+  let seat='';for(const[i,t]of r.seats)if(!i||rt>=i)seat=t;
+  o+=`<rect x="${X.D-44}" y="28" width="88" height="30" fill="var(--ink)"/><text x="${X.D}" y="48" style="fill:var(--bg);font-weight:700">${seat}</text>`;
+  if(rt>=n)r.end.forEach((t,i)=>{const bad=t[0]==='4'||mode==='naive'&&i;const x=i?X.B:X.A,[c,...m]=t.split(' ');o+=`<text x="${x}" y="${h-24}" class="${bad?'b':'h'}" style="font-weight:700;font-size:17px">${c}</text><text x="${w<520?(i?w-2:X.A):x}" y="${h-4}" style="text-anchor:${w<520&&i?'end':'middle'}" class="${bad?'b':'h'}">${m.join(' ')}</text>`});
+  s.innerHTML=o;$('verdict').textContent=rt>=n?r.say:''}
+function race(){cancelAnimationFrame(raf);if(calm){rt=99;return seq()}const t0=performance.now();const f=t=>{rt=(t-t0)/520;seq();if(rt<RACE[mode].steps.length+.1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const setMode=m=>{mode=m;$('mSafe').ariaPressed=m==='safe';$('mNaive').ariaPressed=m==='naive';race()};
+$('mSafe').onclick=()=>setMode('safe');$('mNaive').onclick=()=>setMode('naive');$('send').onclick=race;
+const roSeq=new ResizeObserver(()=>seq());roSeq.observe($('seq'));
+
+const G0=[200,200,200],LOG=[401,200,200],CUS=[401,200,403],ADM=[401,403,200];
+const API=[['POST','/api/register',G0],['POST','/api/login',G0],['POST','/api/logout',LOG],['GET','/api/flights',G0],['GET','/api/flights/{id}',G0],['POST','/api/flights/{id}/book',CUS],['GET','/api/bookings',CUS],['POST','/api/bookings/{id}/cancel',CUS],['POST','/api/admin/flights',ADM],['PUT','/api/admin/flights/{id}',ADM],['GET','/api/admin/bookings',ADM]];
+const WHO=['Guest','Customer','Admin'];
+function api(w){
+  $('who').innerHTML=WHO.map((n,i)=>`<button type="button" id="who${i}" aria-pressed="${i===w}">${n}</button>`).join('');
+  WHO.forEach((_,i)=>$('who'+i).onclick=()=>{api(i);$('who'+i).focus()});
+  $('api').innerHTML=API.map(([m,p,c])=>{const s=c[w],t=s===200?'OK':s===401?'Please log in first':c===CUS?'Only customers can do this':'Only admins can do this';return`<li><span class="dim">${m}</span><b>${p}</b><span class="${s===200?'hi':'bad'}">${s} ${t}</span></li>`}).join('')}
+api(1);
+$('tests').innerHTML=["User is abstract","Register Account","Same email is rejected","Login with wrong password fails","Login","Logout","Admin is loaded as Admin","Add Flight","Same flight number is rejected","Edit Flight","Search Flights","Search with no results","View Flight Details","Book Flight","Seat was reserved","No seats left","Last seat can't be booked twice","View My Bookings","View All Bookings","Can't cancel another customer's booking","Cancel Booking","Seat was released","Can't cancel twice","More seats: 5 total, 4 available","Total seats can't go below booked seats"].map(t=>`<li>${esc(t)}</li>`).join('');
+
+/* ---------- Hotel: the schema, running on SQLite in the page ---------- */
+const SCHEMA=`PRAGMA foreign_keys = ON;
+CREATE TABLE Guest (Guest_ID INTEGER PRIMARY KEY AUTOINCREMENT, First_Name VARCHAR(50) NOT NULL, Last_Name VARCHAR(50) NOT NULL, Phone VARCHAR(20), Email VARCHAR(100) UNIQUE, National_ID VARCHAR(20) UNIQUE, Address VARCHAR(255));
+CREATE TABLE Employee (Employee_ID INTEGER PRIMARY KEY AUTOINCREMENT, First_Name VARCHAR(50) NOT NULL, Last_Name VARCHAR(50) NOT NULL, Job_Title VARCHAR(50), Email VARCHAR(100) UNIQUE, Phone VARCHAR(20), Hire_Date DATE);
+CREATE TABLE Room_Type (Room_Type_ID INTEGER PRIMARY KEY AUTOINCREMENT, Type_Name VARCHAR(50) NOT NULL UNIQUE, Description TEXT, Capacity INTEGER CHECK (Capacity > 0), Base_Price DECIMAL(10,2) CHECK (Base_Price >= 0));
+CREATE TABLE Room (Room_ID INTEGER PRIMARY KEY AUTOINCREMENT, Room_Number VARCHAR(10) NOT NULL UNIQUE, Floor INTEGER CHECK (Floor >= 0), Status VARCHAR(30) DEFAULT 'Available' CHECK (Status IN ('Available','Occupied','Maintenance')), Room_Type_ID INTEGER NOT NULL REFERENCES Room_Type(Room_Type_ID));
+CREATE TABLE Hotel_Service (Service_ID INTEGER PRIMARY KEY AUTOINCREMENT, Service_Name VARCHAR(100) NOT NULL UNIQUE, Description TEXT, Unit_Price DECIMAL(10,2) CHECK (Unit_Price >= 0));
+CREATE TABLE Reservation (Reservation_ID INTEGER PRIMARY KEY AUTOINCREMENT, Guest_ID INTEGER NOT NULL REFERENCES Guest(Guest_ID), Employee_ID INTEGER REFERENCES Employee(Employee_ID), Booking_Date DATE NOT NULL, Check_In_Date DATE NOT NULL, Check_Out_Date DATE NOT NULL, Reservation_Status VARCHAR(30) DEFAULT 'Pending' CHECK (Reservation_Status IN ('Pending','Confirmed','Checked-In','Checked-Out','Cancelled')), CONSTRAINT chk_res_dates CHECK (Check_Out_Date > Check_In_Date AND Check_In_Date >= Booking_Date));
+CREATE TABLE Reservation_Room (Reservation_Room_ID INTEGER PRIMARY KEY AUTOINCREMENT, Reservation_ID INTEGER NOT NULL REFERENCES Reservation(Reservation_ID) ON DELETE CASCADE, Room_ID INTEGER NOT NULL REFERENCES Room(Room_ID), Number_Of_Guests INTEGER CHECK (Number_Of_Guests > 0), Price_Per_Night DECIMAL(10,2) CHECK (Price_Per_Night >= 0), CONSTRAINT uq_res_room UNIQUE (Reservation_ID, Room_ID));
+CREATE TABLE Payment (Payment_ID INTEGER PRIMARY KEY AUTOINCREMENT, Reservation_ID INTEGER NOT NULL REFERENCES Reservation(Reservation_ID), Payment_Date DATE NOT NULL, Amount DECIMAL(10,2) CHECK (Amount > 0), Payment_Method VARCHAR(30) CHECK (Payment_Method IN ('Cash','Credit Card','Debit Card','Bank Transfer','Mobile Wallet')), Payment_Status VARCHAR(30) DEFAULT 'Pending' CHECK (Payment_Status IN ('Pending','Completed','Refunded','Failed')), Transaction_Reference VARCHAR(100));
+CREATE TABLE Service_Usage (Reservation_ID INTEGER NOT NULL REFERENCES Reservation(Reservation_ID) ON DELETE CASCADE, Usage_No INTEGER NOT NULL, Service_ID INTEGER NOT NULL REFERENCES Hotel_Service(Service_ID), Usage_Date DATE, Quantity INTEGER CHECK (Quantity > 0), Unit_Price DECIMAL(10,2) CHECK (Unit_Price >= 0), PRIMARY KEY (Reservation_ID, Usage_No));`;
+const SAMPLE=`INSERT INTO Guest(First_Name,Last_Name,Email) VALUES ('Laila','Fathy','laila@example.com'),('Omar','Nabil','omar@example.com'),('Jonas','Weber','jonas@example.com'),('Farida','Adel','farida@example.com'),('Priya','Rao','priya@example.com'),('Tarek','Samir','tarek@example.com');
+INSERT INTO Employee(First_Name,Last_Name,Job_Title) VALUES ('Nour','Hany','Receptionist'),('Karim','Lotfy','Front Desk Manager');
+INSERT INTO Room_Type(Type_Name,Capacity,Base_Price) VALUES ('Single',1,1200),('Double',2,1900),('Twin',2,1800),('Suite',4,4200);
+INSERT INTO Room(Room_Number,Floor,Status,Room_Type_ID) VALUES ('101',1,'Available',1),('102',1,'Occupied',2),('201',2,'Available',2),('202',2,'Available',3),('301',3,'Occupied',4),('302',3,'Maintenance',4);
+INSERT INTO Hotel_Service(Service_Name,Unit_Price) VALUES ('Breakfast',180),('Laundry',120),('Airport transfer',450),('Spa',700);
+INSERT INTO Reservation(Guest_ID,Employee_ID,Booking_Date,Check_In_Date,Check_Out_Date,Reservation_Status) VALUES (1,1,'2026-10-28','2026-11-03','2026-11-06','Checked-Out'),(2,NULL,'2026-11-10','2026-11-20','2026-11-22','Checked-Out'),(3,2,'2026-11-25','2026-12-02','2026-12-07','Checked-Out'),(4,1,'2026-12-10','2026-12-22','2026-12-27','Checked-In'),(5,NULL,'2026-12-15','2026-12-28','2026-12-30','Confirmed');
+INSERT INTO Reservation_Room(Reservation_ID,Room_ID,Number_Of_Guests,Price_Per_Night) VALUES (1,2,2,1900),(2,1,1,1200),(3,5,3,4200),(4,2,2,1900),(4,5,4,4200),(5,3,2,1900);
+INSERT INTO Payment(Reservation_ID,Payment_Date,Amount,Payment_Method,Payment_Status) VALUES (1,'2026-10-28',2000,'Credit Card','Completed'),(1,'2026-11-06',4600,'Cash','Completed'),(2,'2026-11-22',2400,'Mobile Wallet','Completed'),(3,'2026-12-07',23700,'Credit Card','Completed'),(4,'2026-12-10',10000,'Bank Transfer','Completed');
+INSERT INTO Service_Usage VALUES (1,1,1,'2026-11-04',4,180),(1,2,2,'2026-11-05',2,120),(3,1,1,'2026-12-03',10,180),(3,2,3,'2026-12-02',2,450),(4,1,1,'2026-12-23',6,180),(4,2,4,'2026-12-24',2,700),(2,1,1,'2026-11-21',2,180);`;
+const Q=[['Popular services',`SELECT s.Service_Name, SUM(u.Quantity) AS Times_Used,
+  SUM(u.Quantity * u.Unit_Price) AS Income
+FROM Service_Usage u
+JOIN Hotel_Service s ON s.Service_ID = u.Service_ID
+GROUP BY s.Service_Name
+HAVING Times_Used > 1
+ORDER BY Income DESC;`],['Rooms never booked',`SELECT Room_Number, Floor, Status
+FROM Room
+WHERE Room_ID NOT IN
+  (SELECT Room_ID FROM Reservation_Room);`],['Reservations without payments',`SELECT r.Reservation_ID, g.First_Name, r.Check_In_Date
+FROM Reservation r
+JOIN Guest g ON g.Guest_ID = r.Guest_ID
+LEFT JOIN Payment p ON p.Reservation_ID = r.Reservation_ID
+WHERE p.Payment_ID IS NULL;`],['Monthly revenue',`SELECT strftime('%Y-%m', Payment_Date) AS Month,
+  COUNT(*) AS Payments, SUM(Amount) AS Revenue
+FROM Payment
+WHERE Payment_Status = 'Completed'
+GROUP BY Month;`],['Rooms occupied on 25 December',`SELECT m.Room_Number, t.Type_Name, g.First_Name AS Guest
+FROM Reservation r
+JOIN Reservation_Room x ON x.Reservation_ID = r.Reservation_ID
+JOIN Room m ON m.Room_ID = x.Room_ID
+JOIN Room_Type t ON t.Room_Type_ID = m.Room_Type_ID
+JOIN Guest g ON g.Guest_ID = r.Guest_ID
+WHERE '2026-12-25' >= r.Check_In_Date
+  AND '2026-12-25' < r.Check_Out_Date;`]];
+const BAD=[['Check out before check in',`INSERT INTO Reservation
+  (Guest_ID, Booking_Date, Check_In_Date, Check_Out_Date)
+VALUES (1, '2026-12-20', '2026-12-28', '2026-12-26');`],['A guest who doesn\'t exist',`INSERT INTO Reservation
+  (Guest_ID, Booking_Date, Check_In_Date, Check_Out_Date)
+VALUES (999, '2026-12-20', '2026-12-26', '2026-12-28');`],['The same room twice',`INSERT INTO Reservation_Room
+  (Reservation_ID, Room_ID, Number_Of_Guests)
+VALUES (4, 2, 1);`],['A payment of zero',`INSERT INTO Payment
+  (Reservation_ID, Payment_Date, Amount, Payment_Method)
+VALUES (5, '2026-12-25', 0, 'Cash');`]];
+const TB={Guest:'Guest_ID, First_Name, Last_Name, Phone, Email, National_ID, Address',Employee:'Employee_ID, First_Name, Last_Name, Job_Title, Email, Phone, Hire_Date',Room_Type:'Room_Type_ID, Type_Name, Description, Capacity, Base_Price',Reservation:'Reservation_ID, Guest_ID, Employee_ID, Booking_Date, Check_In_Date, Check_Out_Date, Reservation_Status',Reservation_Room:'Reservation_Room_ID, Reservation_ID, Room_ID, Number_Of_Guests, Price_Per_Night',Room:'Room_ID, Room_Number, Floor, Status, Room_Type_ID',Payment:'Payment_ID, Reservation_ID, Payment_Date, Amount, Payment_Method, Payment_Status, Transaction_Reference',Service_Usage:'Reservation_ID, Usage_No, Service_ID, Usage_Date, Quantity, Unit_Price',Hotel_Service:'Service_ID, Service_Name, Description, Unit_Price'};
+const names=Object.keys(TB),FK=[[0,3],[1,3],[2,5],[3,4],[4,5],[3,6],[3,7],[7,8]];
+$('erd').innerHTML='<svg aria-hidden="true"></svg>'+names.map((n,i)=>`<button type="button" id="tb${i}">${n.replace('_','_<wbr>')}</button>`).join('');
+let used=new Set;
+function erd(){const b=$('erd').getBoundingClientRect(),c=i=>{const r=$('tb'+i).getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+r.height/2]};
+  $('erd').firstChild.innerHTML=FK.map(([a,z])=>{const p=c(a),q=c(z);return`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${used.has(names[a])&&used.has(names[z])?'on':''}"/>`}).join('');
+  names.forEach((n,i)=>$('tb'+i).className=used.has(n)?'on':'')}
+const roErd=new ResizeObserver(erd);roErd.observe($('erd'));
+function describe(){const u=names.filter(n=>used.has(n));$('cols').innerHTML=u.length===1?`<b>${u[0]}</b> holds ${TB[u[0]]}.`:u.length?`This query joins or checks <b>${u.length} of 9</b> tables. Pick any table to see its columns and rows.`:'Pick any table to see its columns and rows.'}
+let db,loading;
+const boot=()=>loading=loading||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-asm.js';s.onload=()=>initSqlJs().then(S=>{db=new S.Database;db.run(SCHEMA+SAMPLE);ok()}).catch(no);s.onerror=()=>{loading=null;no()};document.head.append(s)});
+async function run(){
+  const q=$('sql').value,out=$('out');used=new Set(names.filter(n=>new RegExp('\\b'+n+'\\b','i').test(q)));erd();describe();
+  try{if(!db){out.innerHTML='<p class="dim">Starting the database…</p>';await boot()}}catch{out.innerHTML='<p class="bad">The database could not load. Check your connection, then press Run query again.</p>';return}
+  try{
+    const r=db.exec(q).pop();
+    if(!r){out.innerHTML=/^\s*select/i.test(q)?'<p class="dim">No rows match.</p>':`<p class="hi">Saved. ${db.getRowsModified()} row(s) changed.</p>`;return}
+    const num=r.columns.map((_,i)=>r.values.every(v=>v[i]===null||typeof v[i]==='number'));
+    out.innerHTML=`<table><thead><tr>${r.columns.map((c,i)=>`<th class="${num[i]?'n':''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.slice(0,50).map(v=>`<tr>${v.map((x,i)=>`<td class="${num[i]?'n':''}">${x===null?'<span class="dim">NULL</span>':esc(typeof x==='number'&&x>999?x.toLocaleString('en'):x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }catch(e){out.innerHTML=`<p class="bad">Rejected by the database: ${esc(e.message)}</p>`}}
+const load=q=>{$('sql').value=q;run()};
+$('presets').innerHTML=Q.map((q,i)=>`<button type="button" id="q${i}">${q[0]}</button>`).join('');Q.forEach((q,i)=>$('q'+i).onclick=()=>load(q[1]));
+$('breaks').innerHTML=BAD.map((q,i)=>`<button type="button" id="b${i}">${q[0]}</button>`).join('');BAD.forEach((q,i)=>$('b'+i).onclick=()=>{load(q[1]);if(innerWidth<960)$('sql').scrollIntoView({block:'center'})});
+names.forEach((n,i)=>$('tb'+i).onclick=()=>load(`SELECT * FROM ${n};`));
+$('run').onclick=run;$('sql').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}};
+$('sql').value=Q[0][1];used=new Set(['Service_Usage','Hotel_Service']);describe();
+const ioDb=new IntersectionObserver(e=>{if(e[0].isIntersecting){ioDb.disconnect();run()}},{rootMargin:'900px'});ioDb.observe($('hotel'));
+
+/* ---------- Student system: plain search tree next to an AVL tree ---------- */
+function trees(){
+  const n=+$('n').value,t=new AVL;for(let i=1;i<=n;i++)t.put(i);
+  $('nv').textContent=n;$('s1').textContent=n;$('s2').textContent=H(t.root);
+  const a=$('t1'),w=a.clientWidth||160,h=a.clientHeight||240,r=Math.max(1.8,Math.min(4.5,150/n)),px=i=>10+(w-20)*(i-.5)/n;
+  let o='',y=i=>12+(h-24)*(i-1)/Math.max(n-1,1);
+  for(let i=1;i<=n;i++){if(i>1)o+=`<line x1="${px(i-1)}" y1="${y(i-1)}" x2="${px(i)}" y2="${y(i)}"/>`;o+=`<circle cx="${px(i)}" cy="${y(i)}" r="${r}"/>`}
+  a.innerHTML=o;o='';const step=Math.min(64,(h-24)/Math.max(H(t.root)-1,1));
+  t.walk((v,d,p)=>{if(p)o=`<line x1="${px(p.k)}" y1="${12+(d-1)*step}" x2="${px(v.k)}" y2="${12+d*step}"/>`+o;o+=`<circle cx="${px(v.k)}" cy="${12+d*step}" r="${r}"/>`});
+  $('t2').innerHTML='<g class="t">'+o+'</g>'}
+$('n').oninput=trees;const roT=new ResizeObserver(trees);roT.observe($('t1'));
+
+/* ---------- Command bar ---------- */
+const LOOKS=['chrome','paper','nile','redline'],go=id=>{$(id).scrollIntoView();log('')};
+function look(l){if(l==='chrome')delete document.documentElement.dataset.look;else document.documentElement.dataset.look=l;paint();try{localStorage.setItem('look',l)}catch{}}
+try{const l=localStorage.getItem('look');if(LOOKS.includes(l))look(l)}catch{}
+const log=h=>{$('log').innerHTML=h;$('log').hidden=!h};
+const CMD={
+  skybook:['Flight booking system and the last-seat race',()=>go('skybook')],
+  hotel:['Hotel database you can query',()=>go('hotel')],
+  students:['AVL tree against a plain search tree',()=>go('students')],
+  work:['Concentrix, labs and toolbox',()=>go('work')],
+  contact:['Email, GitHub and LinkedIn',()=>go('contact')],
+  theme:['Next colour look, or theme paper, nile, redline, chrome',a=>{const c=document.documentElement.dataset.look||'chrome',l=LOOKS.includes(a)?a:LOOKS[(LOOKS.indexOf(c)+1)%4];look(l);log(`<p>Look set to ${l}.</p>`)}],
+  whoami:['Who you are talking to',()=>log('<p>Mohammed Mohsen Abdelaziz. Software engineering student at Ahram Canadian University, one year in technical support, looking for backend and support roles in Egypt or remote.</p>')],
+  top:['Back to the tree',()=>{log('');scrollTo({top:0})}]};
+const list=()=>{log('<div>'+Object.entries(CMD).map(([k,v])=>`<div class="c"><button type="button" data-c="${k}">${k}</button><span class="dim">${v[0]}</span></div>`).join('')+'</div>');$('log').querySelectorAll('button').forEach(b=>b.onclick=()=>exec(b.dataset.c))};
+function exec(s){
+  const[c,a]=s.trim().toLowerCase().split(/\s+/);if(!c)return log('');
+  if(c==='help'||c==='ls')return list();
+  if(c==='sudo')return log('<p class="bad">403 Only admins can do this. Try contact instead.</p>');
+  if(CMD[c])return CMD[c][1](a);
+  log(`<p class="bad">404 No command called ${esc(c)}.</p><p class="dim">Type help to see what works.</p>`)}
+$('cli').onsubmit=e=>{e.preventDefault();exec($('cmd').value);$('cmd').value=''};
+$('look').onclick=()=>exec('theme');
+$('help').onclick=()=>$('log').hidden?list():log('');
+$('cmd').oninput=e=>{if(!e.data)return;const r=$('cmd').getBoundingClientRect(),s=stage.getBoundingClientRect();for(const ch of e.data)feed(ch,[r.left-s.left+Math.min($('cmd').value.length*9,r.width-20),Math.min(Ht-20,r.top-s.top)])};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){log('');return}
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||e.key===' '||/INPUT|TEXTAREA|BUTTON|SUMMARY|A/.test(document.activeElement.tagName))return;
+  $('cmd').focus({preventScroll:true})});
+$('copy').onclick=()=>navigator.clipboard.writeText('mohsenmohammed937@gmail.com').then(()=>{$('copy').textContent='Email copied'},()=>{$('copy').textContent='Select the address to copy it'});
+}
+</script>
+</body>
+</html>
