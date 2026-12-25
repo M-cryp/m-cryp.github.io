@@ -269,7 +269,65 @@ const lathe = (pts, n = 48) => new T.LatheGeometry(pts.map(p => new T.Vector2(..
 const tube = (pts, r, n = 40) => new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => V(...p))), n, r, 8);
 const slab = (pts, d) => { const s = new T.Shape(pts.map(p => new T.Vector2(...p))); return new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); };
 
+/* small builders the shapes below share */
+const rod = (a, b, r = .014, w = 3.4, flat = 1) => { const A = V(...a), B = V(...b), d = B.clone().sub(A), L = d.length();
+  return [new T.CylinderGeometry(r, r, L, 7, 1, true), new T.Matrix4().compose(A.add(B).multiplyScalar(.5), new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize()), V(1, 1, 1)), w, flat]; };
+const poly = (p, close, ...o) => p.slice(0, close ? undefined : -1).map((a, i) => rod(a, p[(i + 1) % p.length], ...o));
+const cage = (w, h, d, x = 0, y = 0, z = 0, ...o) => { const L = [], f = (i, j, k) => [x + i * w / 2, y + j * h / 2, z + k * d / 2];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) L.push(rod(f(-1, a, b), f(1, a, b), ...o), rod(f(a, -1, b), f(a, 1, b), ...o), rod(f(a, b, -1), f(a, b, 1), ...o)); return L; };
+const block = (w, h, d, x = 0, y = 0, z = 0, weight = .5, flat = 0) => [new T.BoxGeometry(w, h, d), M(x, y, z), weight, flat];
+const turn = (L, m) => L.map(([g, q, w, f]) => [g, q ? m.clone().multiply(q) : m, w, f]);
+
 const SHAPES = {
+  letter() {
+    return turn([...cage(3.1, 1.95, .16, 0, 0, 0, .016, 4), block(3.1, 1.95, .16, 0, 0, 0, .32, 1), ...poly([[-1.55, .97, .1], [0, -.22, .16], [1.55, .97, .1]], false, .02, 6),
+      ...poly([[-1.55, -.97, .1], [-.38, .1, .12]], false, .012, 4), ...poly([[1.55, -.97, .1], [.38, .1, .12]], false, .012, 4), [new T.SphereGeometry(.13, 18, 12), M(0, -.24, .2), 2.6]], M(0, .1, 0, -.22, -.3, .06)); },
+  guide() {
+    const L = []; for (const [x, y, z, k] of [[.34, .16, -.5, .16], [.16, .08, -.25, .2], [0, 0, 0, .3]]) L.push(...cage(2, 2.7, .03, x, y, z, .014, 4), block(2, 2.7, .03, x, y, z, k, 1));
+    L.push(rod([-.75, 1, .04], [.35, 1, .04], .035, 5)); for (let i = 0; i < 9; i++) L.push(rod([-.75, .66 - i * .21, .04], [i % 4 === 3 ? .1 : .72 - (i * 37 % 5) * .07, .66 - i * .21, .04], .012, 6)); return turn(L, M(-.1, .05, 0, -.1, -.38, 0)); },
+  capsule() {
+    const half = s => { const p = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2; p.push([Math.cos(a) * .68, s * (.72 + Math.sin(a) * .68)]); } return s > 0 ? [[.68, 0], ...p] : [...p.reverse(), [.68, 0]]; };
+    const L = [[lathe(half(1), 48), null, 1.5], [lathe(half(-1), 48), null, .55], [new T.TorusGeometry(.7, .022, 6, 90), M(0, 0, 0, Math.PI / 2), 6, 1]];
+    for (let i = 0; i < 40; i++) L.push([new T.SphereGeometry(.05, 6, 5), M((rnd() - .5) * .8, -.15 - rnd() * .95, (rnd() - .5) * .8), 2, 1]); return turn(L, M(0, .05, 0, .2, 0, -.8, 1.15)); },
+  cap() {
+    const top = .45, L = [[new T.BoxGeometry(2.5, .07, 2.5), M(0, top, 0, 0, Math.PI / 4), .8], ...turn(cage(2.5, .07, 2.5, 0, 0, 0, .014, 4), M(0, top, 0, 0, Math.PI / 4)),
+      [lathe([[.86, -.42], [.9, -.36], [.88, .1], [.8, .4]], 60), null, 1.3], [new T.TorusGeometry(.88, .016, 6, 90), M(0, -.4, 0, Math.PI / 2), 5, 1], [new T.SphereGeometry(.09, 14, 10), M(0, top + .07, 0), 3],
+      [tube([[0, top + .08, 0], [.7, top + .1, .35], [1.35, top + .02, .7], [1.42, top - .5, .74], [1.42, top - 1, .74]], .02, 40), null, 5, 1], [new T.ConeGeometry(.12, .42, 14, 1, true), M(1.42, top - 1.15, .74), 3]]; return turn(L, M(0, 0, 0, .3, .1, -.06, 1.08)); },
+  key() {
+    const L = [[new T.TorusGeometry(.62, .13, 16, 80), M(-1.05, 0, 0), 1.3], [new T.CylinderGeometry(.1, .1, 2.1, 22, 1, true), M(.6, 0, 0, 0, 0, Math.PI / 2), 1.4], [new T.TorusGeometry(.15, .05, 10, 40), M(-.36, 0, 0, 0, Math.PI / 2), 1.6]];
+    for (const [x, h] of [[1.5, .62], [1.2, .42], [.92, .54]]) L.push(block(.17, h, .12, x, -h / 2 - .05, 0, 1.6));
+    L.push(...poly([[-1.5, -.45, .02], [-1.72, -.95, .05], [-1.28, -1.75, .06], [-.75, -1.55, .05], [-1.05, -.75, .03]], true, .018, 4)); return turn(L, M(.1, .3, 0, .1, -.3, .38, 1.05)); },
+  chain() {
+    const L = [], x = [-1.65, -.55, .55, 1.65], y = i => Math.sin(i * 1.5) * .3;
+    x.forEach((c, i) => { L.push(...cage(.66, .66, .66, c, y(i), 0, .016, 4), block(.4, .4, .4, c, y(i), 0, 1.1)); if (i < 3) { const a = [c + .33, y(i), 0], b = [x[i + 1] - .36, y(i + 1), 0]; L.push(rod(a, b, .02, 5), [new T.ConeGeometry(.08, .18, 12), new T.Matrix4().compose(V(...b), new T.Quaternion().setFromUnitVectors(V(0, 1, 0), V(...b).sub(V(...a)).normalize()), V(1, 1, 1)), 3]); } });
+    L.push(rod([1.98, y(3), 0], [2.3, y(3), 0], .02, 5), rod([2.3, y(3) + .16, 0], [2.3, y(3) - .16, 0], .02, 5)); return turn(L, M(-.1, 0, 0, .16, .12, 0)); },
+  bars() { const L = []; [.42, .7, .95, 1.2, 1.5, 1.78, 2.1, 2.42, 2.75].forEach((h, i) => { const x = (i - 4) * .4; L.push(block(.27, h, .27, x, -1.3 + h / 2, 0, .85), ...cage(.27, h, .27, x, -1.3 + h / 2, 0, .01, 4)); }); L.push(rod([-1.95, -1.32, 0], [1.95, -1.32, 0], .014, 5)); return turn(L, M(0, 0, 0, .08, -.2, 0)); },
+  office() {
+    const L = [], hub = [0, .95, 0], sw = [[-1, .05, .25], [1, .05, -.25]], leaf = [[-1.95, -1, .5], [-1.2, -1.15, .9], [-.45, -1, .35], [.3, -1.1, -.6], [1.1, -1.15, .2], [1.95, -1, -.35], [1.75, .75, -.8]];
+    L.push([new T.CylinderGeometry(.42, .42, .22, 40), M(...hub), 1.3], [new T.TorusGeometry(.44, .012, 5, 60), M(hub[0], hub[1] + .11, 0, Math.PI / 2), 5, 1]);
+    sw.forEach(s => L.push(rod(hub, s, .016, 4), block(.78, .16, .36, ...s, 1.2), ...cage(.78, .16, .36, ...s, .01, 4)));
+    leaf.forEach((p, i) => { L.push(rod(sw[i < 3 ? 0 : 1], p, .012, 4)); i === 2 || i === 6 ? L.push(...cage(.3, .56, .34, ...p, .012, 4), block(.3, .56, .34, ...p, .8)) : L.push(...cage(.46, .32, .05, ...p, .012, 4), block(.46, .32, .04, ...p, .9)); }); return turn(L, M(0, .1, 0, .16, 0, 0)); },
+  sites() {
+    const L = [], R = [[0, 1.05, 0], [-1.25, -.35, .3], [1.25, -.35, .3]], lan = [[0, 1.75, -.55], [-1.85, -1.1, .6], [1.85, -1.1, .6]];
+    R.forEach((p, i) => { L.push([new T.CylinderGeometry(.36, .36, .2, 40), M(...p), 1.4], [new T.TorusGeometry(.37, .012, 5, 60), M(p[0], p[1] + .1, p[2], Math.PI / 2), 5, 1], rod(p, R[(i + 1) % 3], .02, 5), rod(p, lan[i], .012, 4), ...cage(.6, .34, .3, ...lan[i], .012, 4), block(.6, .34, .3, ...lan[i], .7));
+      const q = R[(i + 1) % 3]; for (let k = 1; k < 6; k++) L.push([new T.SphereGeometry(.035, 8, 6), M(lerp(p[0], q[0], k / 6), lerp(p[1], q[1], k / 6), lerp(p[2], q[2], k / 6)), 3, 1]); }); return turn(L, M(0, -.05, 0, .2, 0, 0, 1.08)); },
+  boxes() {                                    /* machines inside a machine */
+    return turn([...cage(3, 2.3, 1.7, 0, 0, 0, .018, 4), ...cage(1.15, 1.5, 1, -.68, -.05, 0, .014, 4), ...cage(1.15, 1.5, 1, .68, -.05, 0, .014, 4), block(.8, 1.1, .7, -.68, -.05, 0, .8), block(.8, 1.1, .7, .68, -.05, 0, .8),
+      ...[-.68, .68].flatMap(x => [rod([x - .3, .3, .37], [x - .12, .18, .37], .02, 5), rod([x - .12, .18, .37], [x - .3, .06, .37], .02, 5), rod([x - .05, .04, .37], [x + .22, .04, .37], .02, 5)]), ...[-1.2, -.9, -.6].map(x => [new T.SphereGeometry(.04, 8, 6), M(x, .97, .86), 4, 1])], M(0, 0, 0, .22, -.45, 0)); },
+  chip() {
+    const L = [block(1.9, .2, 1.9, 0, 0, 0, .8), ...cage(1.9, .2, 1.9, 0, 0, 0, .014, 4), ...cage(.95, .06, .95, 0, .13, 0, .016, 5), block(.8, .06, .8, 0, .13, 0, 1.1)];
+    for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const t = (i - 4) * .2; for (const f of [(a, b, c) => [a, b, c], (a, b, c) => [c, b, a]]) L.push(...poly([f(t, 0, s * .95), f(t, 0, s * 1.2), f(t, -.22, s * 1.28), f(t, -.22, s * 1.42)], false, .022, 3)); }
+    return turn(L, M(0, 0, 0, .72, .5, 0, 1.12)); },
+  shop() {
+    const a = .2, b = .58, c = slab([[-a, -b], [a, -b], [a, -a], [b, -a], [b, a], [a, a], [a, b], [-a, b], [-a, a], [-b, a], [-b, -a], [-a, -a]], .22); c.translate(0, -.18, -.02);
+    return turn([...cage(3.2, 2.2, .08, 0, 0, 0, .016, 4), block(3.2, 2.2, .04, 0, 0, -.02, .22, 1), rod([-1.6, .74, .05], [1.6, .74, .05], .014, 5), ...[-1.4, -1.22, -1.04].map(x => [new T.SphereGeometry(.045, 10, 8), M(x, .92, .05), 4, 1]), rod([-.7, .92, .05], [1.3, .92, .05], .03, 2.6), [c, null, 1.6]], M(0, 0, 0, -.06, -.34, 0)); },
+  phones() {
+    const L = [], arc = []; for (let i = 0; i <= 30; i++) { const a = Math.PI * (1 - i / 30); arc.push([Math.cos(a) * 1.2, .1 + Math.sin(a) * 1.22, 0]); } L.push([tube(arc, .085, 70), null, 1.4], [tube(arc.slice(6, 25).map(p => [p[0] * .9, p[1] * .92 + .02, 0]), .11, 50), null, .8]);
+    for (const s of [-1, 1]) L.push([new T.CylinderGeometry(.52, .46, .3, 44), M(s * 1.24, -.38, 0, 0, 0, Math.PI / 2), 1.1], [new T.TorusGeometry(.4, .13, 14, 50), M(s * 1.02, -.38, 0, 0, Math.PI / 2), .9], [new T.TorusGeometry(.3, .012, 5, 50), M(s * 1.41, -.38, 0, 0, Math.PI / 2), 6, 1], rod([s * 1.2, .1, 0], [s * 1.24, -.1, 0], .06, 2, 0));
+    return turn(L, M(0, 0, 0, .1, -.5, .05, 1.1)); },
+  squares() { const L = []; for (let i = 0; i < 13; i++) for (let j = 0; j < 7; j++) { const v = Math.max(0, Math.sin(i * 1.7 + j * 2.9) * .5 + Math.sin(i * .6 - j) * .5), h = .05 + v * v * .85; L.push(block(.2, h, .2, (i - 6) * .26, h / 2, (j - 3) * .26, .35 + v * 1.5)); } return turn(L, M(0, -.35, 0, .62, -.5, 0, 1.08)); },
+  prompt() { const L = [[tube([[-1.3, .8, 0], [-.35, 0, 0], [-1.3, -.8, 0]].flatMap((p, i, a) => i ? [a[i - 1].map((v, k) => lerp(v, p[k], .97)), p] : [p]), .15, 80), null, 1], [new T.CylinderGeometry(.13, .13, 1.35, 24), M(.75, -.82, 0, 0, 0, Math.PI / 2), 1.2], ...cage(3.7, 2.7, .3, 0, 0, 0, .014, 4), rod([-1.85, 1.02, .15], [1.85, 1.02, .15], .012, 4)]; return turn(L, M(0, 0, 0, .04, -.32, 0, .92)); },
+  column() { return [[lathe(prof.map(p => [p.x * .42, p.y * .42 - 1.75]), 60), null, 1], ...[1.1, 2.76, 4.42, 6.1].map(y => [new T.TorusGeometry(.4, .012, 5, 60), M(0, y * .42 - 1.75, 0, Math.PI / 2), 5, 1]), ...Array.from({ length: 130 }, () => { const a = rnd() * 6.28, y = 1.2 + rnd() * 4.8; return [new T.SphereGeometry(.018, 5, 4), M(Math.cos(a) * .4, y * .42 - 1.75, Math.sin(a) * .4), 7, 1]; })]; },
   plane() {                                    /* nose toward +x, then banked */
     const W = new T.Matrix4().multiply(M(0, .12, 0, .78, -.7, .3, 1.14)), on = m => W.clone().multiply(m), L = [];
     L.push([lathe([[0, -1.75], [.05, -1.7], [.1, -1.45], [.19, -1], [.21, -.4], [.21, .9], [.18, 1.3], [.11, 1.55], [0, 1.66]], 40), on(M(0, 0, 0, 0, 0, -Math.PI / 2)), 1.5]);
@@ -412,7 +470,7 @@ function build() {
 const wide = () => W / H > 1.02;
 const SHOT = {
   gate: () => wide() ? { p: [0, 1.9, 13.2], l: [0, 3.15, 0], f: 36, s: [0, 0] } : { p: [0, 1.9, 14.6], l: [0, 3.2, 0], f: 50, s: [0, .06] },
-  hub: () => wide() ? { p: [-.5, 2.0, 12.2], l: [0, 3.0, 0], f: 37, s: [W / H > 1.5 ? -.12 : -.2, 0] } : { p: [-.25, 2.1, 12.4], l: [0, 2.95, 0], f: 50, s: [0, .2] },
+  hub: () => wide() ? { p: [-.5, 2.0, 12.2], l: [0, 3.0, 0], f: 37, s: W <= 1020 ? [.36, .04] : [W / H > 1.5 ? -.12 : -.2, 0] } : { p: [-.25, 2.1, 12.4], l: [0, 2.95, 0], f: 50, s: [0, .2] },
   page: () => wide() ? { p: [2.6, 2.6, 7.4], l: [0, 2.7, 0], f: 40, s: [-.1, 0] } : { p: [1.6, 2.5, 8.4], l: [0, 2.7, 0], f: 50, s: [0, .35] },
   about: () => wide() ? { p: [.6, 2.2, 13.4], l: [0, 3.75, 0], f: 37, s: [-.44, .06] } : { p: [.3, 2.2, 14.6], l: [0, 3.5, 0], f: 50, s: [0, .34] }
 };
@@ -449,7 +507,7 @@ function step(dt) {
   pu.uGain.value = damp(pu.uGain.value, page ? .55 : about ? .95 : 1, 3, dt);
   pu.uMix.value = Math.min(1, pu.uMix.value + dt / 1.35);
   S.lift = damp(S.lift, about ? 5.5 : 0, 1.8, dt); pyr.position.y = S.lift + Math.sin(t * .7) * .05; pyr.rotation.y = t * .11 + .5; cone.visible = S.lift < 2;
-  S.spin = now === 'palm' ? Math.sin(t * .16) * .5 : now === 'bell' ? t * .25 : Math.sin(t * .34) * .5; pu.uRot.value = damp(pu.uRot.value, S.spin, 3, dt);
+  S.spin = now === 'palm' ? Math.sin(t * .16) * .5 : now === 'bell' || now === 'column' || now === 'chip' ? t * .25 : Math.sin(t * .34) * .5; pu.uRot.value = damp(pu.uRot.value, S.spin, 3, dt);
   pulse += dt * 3.4; pu.uPulse.value = pulse;
 
   const g = SHOT[S.view](), r = S.open ? 1.9 : 4;
@@ -482,7 +540,7 @@ function loop(ms) {
   if (++frame0 > 20) { slow = lerp(slow, raw > .2 ? .016 : raw, .06); if (frame0 > 80 && slow > .0245 && q > .5) { q *= .8; slow = .016; pg.setDrawRange(0, Math.round(COUNT * Math.max(.45, q))); build(); } }
 }
 put('plane', true); build(); R.compile(scene, cam);
-['bell', 'tree', 'lock', 'palm'].forEach((n, i) => setTimeout(() => shape(n), 500 + i * 260));   /* ready before they are needed */
+
 addEventListener('resize', () => { if (Math.abs(canvas.clientWidth - W) > 1 || Math.abs(canvas.clientHeight - H) > 1) build(); });
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('nogl'); });
 requestAnimationFrame(ms => { lastT = ms; loop(ms); });
@@ -491,6 +549,9 @@ return {
   hold(v) { if (!S.open) S.holding = v; }, enter, move, leave() { mouse.on = false; },
   pulse() { pulse = 0; },
   go(view, deep) { S.view = view; S.deep = deep; },
+  warm(names) { names.forEach((n, i) => setTimeout(() => shape(n), 250 + i * 220)); },   /* build the neighbours before they are needed */
+  rebuild() { S.lit = calm ? 60 : 0; U.uReveal.value = calm ? 60 : 3.4; pu.uBirth.value = calm ? 1 : 0; U.uLines.value = .62; pulse = 0; },
+  stats() { return { points: Math.min(COUNT, pg.drawRange.count), columns: COLX.length * COLZ.length, fps: Math.round(1 / Math.max(slow || .016, .004)), pixels: Math.round(W * dpr) + ' × ' + Math.round(H * dpr) }; },
   show(name, tint) { S.tint.setRGB(...tint); if (name !== now) put(name); },
   hooks(h) { onEnter = h.enter || onEnter; onHold = h.hold || onHold; onFrame = h.frame || onFrame; },
   at() { const v = HOLO.clone().project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, H * cam.projectionMatrix.elements[5] / 2 / cam.position.distanceTo(HOLO)]; }
