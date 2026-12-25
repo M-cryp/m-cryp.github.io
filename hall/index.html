@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohammed Mohsen</title>
+<meta name="description" content="Software engineering student in Egypt, heading into backend. Step into a 3D hall and open projects in Python, SQL and C++ with live demos.">
+<meta property="og:title" content="Mohammed Mohsen">
+<meta property="og:description" content="Software engineering student, heading into backend. A 3D portfolio with live demos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m-cryp.github.io/hall/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200..800&family=Sofia+Sans:wght@300..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05070c;--ink:#e9eefb;--dim:#a3aec6;--line:#2b3448;--hi:#8cc6ff;--bad:#ff8f7e;--field:#0c111c;--g:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+body{color:var(--ink);font:400 17px/1.55 "Sofia Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd,ul{margin:0}h1,h2{font:300 clamp(48px,6.4vw,104px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;letter-spacing:-.012em;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;font-weight:600;text-wrap:balance}p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;border:1px solid var(--line);color:var(--ink);
+ background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .18s}
+button[aria-pressed=true],button.go,.btn.go{background-size:100% 100%;color:var(--bg);border-color:var(--ink)}
+@media(hover:hover){button:hover,.btn:hover{background-size:100% 100%;color:var(--bg)}button.go:hover,.btn.go:hover{background-size:0 100%;color:var(--ink)}}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.dim{color:var(--dim)}.hi{color:var(--hi)}.bad{color:var(--bad)}.row{display:flex;flex-wrap:wrap;gap:8px}.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(60% 50% at 50% 42%,#1b2944,#080c16 60%,#05070c)}
+#gate{position:fixed;inset:0;z-index:4;padding:max(22px,3.4vh) var(--g) max(26px,4vh);display:flex;flex-direction:column;justify-content:space-between;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .5s,visibility .5s}
+.in #gate{opacity:0;visibility:hidden}#gate::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:230px;background:linear-gradient(rgba(5,7,12,.86),transparent)}
+#gate p{color:var(--dim)}#gate .foot{display:flex;justify-content:space-between;align-items:end;gap:20px}
+#hold{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:176px;height:176px;padding:0;border:0;background:none;border-radius:50%;justify-content:center;color:var(--ink);font-size:17px;touch-action:none}
+#hold svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}#hold circle{fill:none;stroke:var(--ink);stroke-width:1;opacity:.28}#hold #ring{opacity:1;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+#hold:hover{color:var(--ink)}
+@media(max-width:700px){#gate .foot{align-items:center}#hold{top:52%}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="gate">
+  <div><h1>Mohammed Mohsen</h1><p style="margin-top:12px">Software engineering student, heading into backend.</p></div>
+  <button type="button" id="hold"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle id="ring" cx="50" cy="50" r="48" pathLength="1"/></svg><span id="holdText">Loading</span></button>
+  <div class="foot"><p id="hint"></p><button type="button" id="skip">Skip intro</button></div>
+</div>
+
+<style>
+#top{position:fixed;z-index:6;inset:0 0 auto;padding:14px var(--g);display:flex;justify-content:space-between;align-items:center;gap:16px;opacity:0;visibility:hidden;transition:opacity .6s .3s;pointer-events:none}
+.in #top{opacity:1;visibility:visible}#top>*{pointer-events:auto}#top::before{content:"";position:absolute;z-index:-1;inset:0 0 -34px;pointer-events:none;background:linear-gradient(rgba(5,7,12,.93) 58%,transparent);opacity:.5;transition:opacity .3s}.in:not(.at-hub) #top::before{opacity:1}
+#me{font:500 25px/44px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;text-decoration:none;white-space:nowrap}
+#top nav{display:flex;gap:4px}#top nav a{line-height:44px;padding:0 12px;text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0 100%;transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .18s}
+@media(hover:hover){#top nav a:hover{background-size:100% 100%;color:var(--bg)}}#top nav a[aria-current]{text-decoration:underline}
+#hub{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.in.at-hub #hub{opacity:1;visibility:visible;transition-delay:.35s}#hub button,#hub a{pointer-events:auto}
+.in #index{opacity:1;visibility:visible}#hub::before{content:"";position:absolute;inset:0 auto 0 0;width:34vw;background:linear-gradient(90deg,rgba(5,7,12,.72),transparent)}
+#index{position:fixed;z-index:6;left:var(--g);top:76px;display:grid;justify-items:start;gap:0;opacity:0;visibility:hidden;transition:opacity .6s .3s}
+#index button{min-height:36px;padding:0 10px 0 0;border:0;color:var(--dim);transition:background-size .28s cubic-bezier(.2,.8,.2,1),color .18s,padding .28s}
+#index button::before{content:"";width:7px;height:7px;margin-right:0;background:var(--hi);transform:scale(0);transition:transform .25s}
+#index button[aria-current]{color:var(--ink)}#index button[aria-current]::before{transform:none}
+@media(hover:hover){#index button:hover{color:var(--bg);padding-left:10px}}
+#lead{position:absolute;inset:0;width:100%;height:100%}#lead path{fill:none;stroke:var(--ink);stroke-width:1;opacity:.7}
+#card{position:absolute;left:0;top:0;width:min(400px,33vw);display:grid;gap:14px;justify-items:start}
+#card::before{content:"";position:absolute;z-index:-1;inset:-60px -70px;background:radial-gradient(closest-side,rgba(5,7,12,.62),transparent)}
+#card h2{white-space:nowrap;font-size:clamp(56px,7.2vw,120px);line-height:.84;margin-left:-.03em}#card p{color:var(--dim);max-width:34ch;font-size:18px}
+#hop{position:absolute;right:var(--g);bottom:max(22px,3.4vh);display:flex;gap:8px}#hop button{width:52px;padding:0;justify-content:center;font-size:20px}
+@media(max-width:1020px),(max-aspect-ratio:102/100){
+ #lead{display:none}#hub::before{inset:auto 0 0;width:auto;height:58%;background:linear-gradient(transparent,rgba(5,7,12,.86) 62%)}#card::before{display:none}#index{inset:auto 0 0;padding:0 var(--g) max(14px,env(safe-area-inset-bottom));grid-template-columns:repeat(4,auto);justify-content:space-between}
+ #index button{min-height:48px;padding:0;gap:7px;font-size:16px}#index button::before{width:6px;height:6px}#index button:not([aria-current])::before{width:0;margin-right:-7px}
+ .in:not(.at-hub) #index{opacity:0;visibility:hidden;transition:none}
+ #card{inset:auto var(--g) calc(68px + env(safe-area-inset-bottom));width:auto;transform:none!important;gap:12px}#card h2{font-size:clamp(68px,21vw,128px)}#card p{font-size:17px;line-height:1.45}#hop{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+.nogl #lead{display:none}
+</style>
+<header id="top"><a id="me" href="#">Mohammed Mohsen</a><nav aria-label="Main"><a href="#about" id="toAbout">About</a><a href="#contact" id="toContact">Contact</a></nav></header>
+<nav id="index" aria-label="Projects"></nav>
+<main id="hub">
+  <svg id="lead" aria-hidden="true"><path id="leadPath"/></svg>
+  <div id="card"><h2 id="cardTitle"></h2><p id="cardText"></p><a class="btn go" id="open" href="#skybook">View project</a></div>
+  <div id="hop"><button type="button" id="prev" aria-label="Previous project">←</button><button type="button" id="next" aria-label="Next project">→</button></div>
+</main>
+
+<style>
+.page{position:fixed;inset:0;z-index:5;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility .35s;background:linear-gradient(90deg,rgba(5,7,12,.74),rgba(5,7,12,.5));scrollbar-color:var(--line) transparent}
+.page.on{opacity:1;visibility:visible;transform:none;transition-delay:.18s}.page:focus{outline:0}
+.wrap{max-width:1360px;margin:auto;padding:96px var(--g) 64px;display:grid;gap:56px clamp(40px,6vw,96px);grid-template-columns:minmax(0,1fr)}
+.about{display:grid;gap:20px;align-content:start}.about h2{margin-left:-.03em}.about .say{font-size:24px;line-height:1.3;font-weight:500;text-wrap:balance}
+.work{display:grid;gap:64px;align-content:start}.work>section{display:grid;gap:16px;align-content:start}
+dl.facts{display:grid;grid-template-columns:7em minmax(0,1fr);border-top:1px solid var(--line)}dl.facts>*{padding:9px 0;border-bottom:1px solid var(--line)}dl.facts dt{color:var(--dim)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;border-top:1px solid var(--line);padding-top:28px;text-decoration:none}.next b{font:300 clamp(48px,7vw,88px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+@media(min-width:1021px){.page.proj .wrap{grid-template-columns:minmax(0,5fr) minmax(0,8fr);padding-left:calc(var(--g) + 176px)}.page.proj .about{position:sticky;top:96px;align-self:start}.page.proj .next{grid-column:2}}
+#race svg{display:block;width:100%;height:430px}#race text{font-size:15px;fill:var(--ink);text-anchor:middle}#race .d{fill:var(--dim)}#race .b{fill:var(--bad)}#race .h{fill:var(--hi)}
+#verdict{font-size:19px;font-weight:500;min-height:3.1em}
+#api,#tests{list-style:none;padding:0}#api{border-top:1px solid var(--line)}
+#api li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.4}#api span:last-child{grid-column:2}#api b{font-weight:500;overflow-wrap:anywhere}
+@media(min-width:620px){#api li{grid-template-columns:3.6em minmax(0,1fr) minmax(0,16em)}#api span:last-child{grid-column:auto}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:12px;font-weight:600}summary::-webkit-details-marker{display:none}summary::before{content:"+";color:var(--hi);width:.7em}details[open] summary::before{content:"–"}
+#tests{padding-bottom:18px;columns:2 260px;column-gap:40px;color:var(--dim)}
+</style>
+<article class="page proj" id="p-skybook" tabindex="-1" aria-label="SkyBook"><div class="wrap">
+  <div class="about"><h2>SkyBook</h2><p class="say">Two people can't buy the same last seat.</p>
+    <p class="dim">A flight booking system, my individual software engineering project at university. Python and FastAPI on the back, SQLite underneath, plain JavaScript in front, with flights between 80 countries.</p>
+    <dl class="facts"><dt>Role</dt><dd>Everything, solo</dd><dt>Built with</dt><dd>Python, FastAPI, SQLite, JavaScript</dd><dt>Tests</dt><dd>25 of 25 pass</dd></dl></div>
+  <div class="work">
+    <section id="race"><h3>Two customers, one seat left</h3>
+      <p class="dim">If the server reads the seat count and writes it back later, both customers get a ticket. SkyBook puts the check inside the UPDATE, so the database lets only one through.</p>
+      <div class="row" role="group" aria-label="How the server checks seats"><button type="button" id="mSafe" aria-pressed="true">Check inside the UPDATE</button><button type="button" id="mNaive" aria-pressed="false">Read, then write</button></div>
+      <svg id="seq" role="img" aria-label="Sequence of two booking requests reaching the database"></svg>
+      <p id="verdict" aria-live="polite"></p>
+      <div class="row"><button type="button" class="go" id="send">Send both requests</button></div></section>
+    <section><h3>What the API answers, depending on who asks</h3>
+      <div class="row" role="group" aria-label="Who is asking" id="who"></div><ul id="api"></ul></section>
+    <section style="gap:0"><details><summary>The 25 unit tests</summary><ul id="tests"></ul></details>
+      <details><summary>How passwords are stored</summary><p class="dim" style="padding-bottom:18px">Each one gets its own random salt and 600,000 rounds of PBKDF2-SHA256, and logins are compared in constant time. The plain password never reaches the database.</p></details></section>
+  </div></div></article>
+
+<style>
+#erd{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(14px,3vw,40px)}
+#erd svg{position:absolute;inset:0;width:100%;height:100%}#erd line{stroke:var(--line);stroke-width:1.5}#erd line.on{stroke:var(--hi);stroke-width:2.5}
+#erd button{position:relative;background-color:var(--bg);padding:6px 4px;min-height:52px;font-size:15px;line-height:1.2;justify-content:center;text-align:center;display:block}#erd button.on{border-color:var(--hi);color:var(--hi)}
+@media(hover:hover){#erd button.on:hover{color:var(--bg)}}
+#cols{color:var(--dim);min-height:4.7em}#cols b{color:var(--ink)}
+#sql{width:100%;height:12.5em;resize:vertical;background:var(--field);border:1px solid var(--line);padding:12px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#out{min-height:230px}#out table{border-collapse:collapse;width:100%}#out th,#out td{text-align:left;padding:8px 18px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}#out th{font-weight:600}#out td.n,#out th.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<article class="page proj" id="p-hotel" tabindex="-1" aria-label="Hotel database"><div class="wrap">
+  <div class="about"><h2>Hotel database</h2><p class="say">The rules live in the schema, so no app can skip them.</p>
+    <p class="dim">A hotel management system for a database course, built by a team of four: 9 tables normalised to 4NF, 27 queries, and a 6-page Streamlit app on top.</p>
+    <dl class="facts"><dt>Team</dt><dd>Four students</dd><dt>Built with</dt><dd>SQL, Python, Streamlit</dd><dt>Schema</dt><dd>9 tables, 4NF</dd></dl></div>
+  <div class="work">
+    <section><h3>Ask it something</h3><p class="dim">This is the project's schema, running in your browser on made-up guests. Change it freely, reloading resets everything.</p>
+      <div class="row" id="presets"></div><label for="sql">SQL query</label><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="row"><button type="button" class="go" id="run">Run query</button></div><div id="out" class="scroll" aria-live="polite"><p class="dim">Starting the database…</p></div></section>
+    <section><h3>Try to save bad data</h3><div class="row" id="breaks"></div></section>
+    <section><h3>The tables your query touches</h3><div id="erd"></div><p id="cols"></p></section>
+  </div></div></article>
+
+<style>
+#trees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,56px)}
+#trees svg{display:block;width:100%;height:clamp(240px,34vw,400px)}#trees line{stroke:var(--dim);stroke-width:1.2}#trees circle{fill:var(--ink)}#trees .t line{stroke:var(--hi)}#trees .t circle{fill:var(--hi)}
+#trees strong{display:block;font:300 clamp(72px,11vw,150px)/.85 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}#trees p{min-height:3.2em;margin-bottom:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hi)}
+</style>
+<article class="page proj" id="p-students" tabindex="-1" aria-label="Student system"><div class="wrap">
+  <div class="about"><h2>Student system</h2><p class="say">Student IDs arrive in order. The tree stays short anyway.</p>
+    <p class="dim">Student records in C++, stored in an AVL tree: insert, delete and search in O(log n). IDs that arrive in order turn a plain search tree into one long list. An AVL tree rotates itself back into shape after every insert.</p>
+    <dl class="facts"><dt>Course</dt><dd>Data structures</dd><dt>Built with</dt><dd>C++, OOP</dd><dt>Search</dt><dd>O(log n)</dd></dl></div>
+  <div class="work"><section><h3>Add students and compare</h3>
+    <div><label for="n">Students added in ID order: <b id="nv"></b></label><input type="range" id="n" min="3" max="63" value="31"></div>
+    <div id="trees"><div><strong id="s1"></strong><p class="dim">steps to reach the newest student in a plain search tree</p><svg id="t1" aria-hidden="true"></svg></div>
+      <div><strong id="s2" class="hi"></strong><p class="dim">steps at most in the AVL tree</p><svg id="t2" aria-hidden="true"></svg></div></div></section></div></div></article>
+
+<style>
+.labs{display:grid}.labs div{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:6px}.labs div:first-child{border-top:0;padding-top:0}.labs p{color:var(--dim)}
+@media(min-width:760px){.labs div{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px}}
+</style>
+<article class="page proj" id="p-labs" tabindex="-1" aria-label="Security labs"><div class="wrap">
+  <div class="about"><h2>Security labs</h2><p class="say">Reading an attack from the logs it left behind.</p>
+    <p class="dim">Smaller hands-on work: security, Linux, networks and a few scripts of my own.</p>
+    <dl class="facts"><dt>Tools</dt><dd>Kibana, Windows Defender, Kali, Debian, VMware, PowerShell, Packet Tracer</dd></dl></div>
+  <div class="work"><section class="labs">
+    <div><h3>SOC analyst lab</h3><p>Investigated security events in Kibana, rebuilt what the attacker did from the logs, and triaged Windows Defender alerts.</p></div>
+    <div><h3>Linux home lab</h3><p>Kali and Debian 13 on VMware, with PowerShell for the Windows 11 side.</p></div>
+    <div><h3>Network design</h3><p>A configured topology in Cisco Packet Tracer.</p></div>
+    <div><h3>Study guide generator</h3><p>Python scripts that turn course notes into formatted PDFs with ReportLab.</p></div></section></div></div></article>
+
+<style>
+#p-about{background:linear-gradient(90deg,transparent 34%,rgba(5,7,12,.62) 58%)}
+#p-about .wrap{max-width:none;gap:72px;padding-top:0}#p-about .first{min-height:100svh;display:grid;align-content:center;gap:24px}
+#p-about h2{font-size:clamp(50px,5.6vw,92px)}#p-about .big{font-size:clamp(19px,2.1vw,30px);font-weight:500;overflow-wrap:anywhere}
+.reach{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}.reach a{line-height:44px}
+#p-about section{display:grid;gap:16px;max-width:680px}
+@media(min-width:1021px){#p-about .wrap{padding-left:51vw}}
+@media(max-width:1020px){#p-about{background:none}#p-about .first{align-content:end;padding-bottom:34px;gap:16px}#p-about .wrap{background:linear-gradient(transparent 44svh,rgba(5,7,12,.84) 68svh)}}
+</style>
+<article class="page" id="p-about" tabindex="-1" aria-label="About"><div class="wrap">
+  <section class="first" id="aboutTop"><h2>I build the part of the software nobody sees.</h2>
+    <p>I'm Mohammed, a software engineering student in Egypt, heading into backend with Python, SQL and C++. Looking for a backend internship or junior role, or technical support.</p>
+    <div id="contactBox" style="display:grid;gap:12px"><a class="big" id="mail" href="mailto:mohsenmohammed937@gmail.com">mohsenmohammed937@gmail.com</a>
+      <div class="reach"><button type="button" id="copy">Copy email</button><a href="https://github.com/M-cryp">GitHub</a><a href="https://linkedin.com/in/mohammed-mohsen-5380b72b7">LinkedIn</a></div></div></section>
+  <section><h3>A year of live calls at Concentrix</h3><p class="dim">Technical Support Representative (English), 2025 to 2026, full-time and on-site at Smart Village, Giza.</p>
+    <p>I took inbound calls from international customers and worked their technical problems from first question to fix. Hard cases went up a tier with complete notes, and every call was documented in the ticketing system.</p></section>
+  <section><h3>What I work with</h3><dl class="facts"><dt>Code</dt><dd>Python, C++, SQL</dd><dt>Backend</dt><dd>FastAPI, REST APIs, SQLite, database design (ERD, normalisation to 4NF)</dd><dt>Practice</dt><dd>OOP, data structures and algorithms, UML, unit testing, Scrum in Jira</dd><dt>Systems</dt><dd>Linux, Windows, VMware, PowerShell, networking, Git and GitHub</dd><dt>Languages</dt><dd>Arabic (native), English (professional)</dd><dt>Studying</dt><dd>B.Sc. Software Engineering, Ahram Canadian University, in progress</dd></dl></section>
+</div></article>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="demos.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement, H = window.Hall;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const P = [
+  { id: 'skybook', name: 'SkyBook', shape: 'plane', tint: [.36, .70, 1], hi: '#8cc6ff', text: 'A flight booking system that never sells the same seat twice.' },
+  { id: 'hotel', name: 'Hotel database', short: 'Hotel', shape: 'bell', tint: [1, .66, .28], hi: '#ffc27a', text: '9 tables you can query, or try to break, right in the page.' },
+  { id: 'students', name: 'Student system', short: 'Students', shape: 'tree', tint: [.30, .95, .66], hi: '#7fe9b8', text: 'Student records in C++, kept in a tree that balances itself.' },
+  { id: 'labs', name: 'Security labs', short: 'Labs', shape: 'lock', tint: [1, .36, .33], hi: '#ff9a90', text: 'Attacks rebuilt from logs, and a Linux lab at home.' }
+];
+let i = 0, view = 'gate';
+
+$('index').innerHTML = P.map((p, k) => `<button type="button" id="ix${k}" aria-label="${p.name}"></button>`).join('');
+const small = matchMedia('(max-width:1020px),(max-aspect-ratio:102/100)');
+const names = () => P.forEach((p, k) => $('ix' + k).textContent = small.matches && p.short || p.name); names(); small.addEventListener('change', names);
+
+/* letters settle one after another */
+let run = 0;
+function settle(el, text) {
+  const me = ++run; el.setAttribute('aria-label', text); if (calm) { el.textContent = text; return; }
+  const set = 'ABDEHKLMNRSTUXZ0123456789', t0 = performance.now();
+  const f = t => { if (me !== run) return; const n = (t - t0) / 34; el.textContent = [...text].map((c, k) => c === ' ' || k < n - 5 ? c : k < n ? set[Math.random() * set.length | 0] : '\u00a0').join(''); if (n < text.length + 6) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function pick(k, quiet) {
+  i = (k + P.length) % P.length; const p = P[i];
+  P.forEach((_, j) => j === i ? $('ix' + j).setAttribute('aria-current', 'true') : $('ix' + j).removeAttribute('aria-current'));
+  $('cardText').textContent = p.text; $('open').href = '#' + p.id; root.style.setProperty('--hi', p.hi);
+  quiet ? ($('cardTitle').textContent = p.name) : settle($('cardTitle'), p.name);
+  if (view !== 'about') H && H.show(p.shape, p.tint);
+}
+const pages = [...document.querySelectorAll('.page')];
+pages.forEach((el, k) => { if (!el.classList.contains('proj')) return; const n = P[(k + 1) % P.length]; el.firstElementChild.insertAdjacentHTML('beforeend', `<a class="next" href="#${n.id}"><span class="dim">Next project</span><b>${n.name}</b></a>`); });
+
+function route() {
+  const h = location.hash.slice(1), k = P.findIndex(p => p.id === h), about = h === 'about' || h === 'contact';
+  if (view === 'gate' && !k && !about && !h) return;
+  if (view === 'gate' && (k >= 0 || about)) enter(true);
+  if (view === 'gate') return;
+  const was = view; view = k >= 0 ? 'page' : about ? 'about' : 'hub';
+  root.classList.toggle('at-hub', view === 'hub');
+  const on = k >= 0 ? $('p-' + h) : about ? $('p-about') : null;
+  for (const el of pages) { el.classList.toggle('on', el === on); el.inert = el !== on; }
+  $('hub').inert = view !== 'hub';
+  $('toAbout').toggleAttribute('aria-current', h === 'about'); $('toContact').toggleAttribute('aria-current', h === 'contact');
+  if (on) { on.scrollTop = 0; on.focus({ preventScroll: true }); }
+  if (about) { H && H.show('palm', [.62, .76, 1]); root.style.setProperty('--hi', '#a9c4ff'); if (h === 'contact') $('copy').focus({ preventScroll: true }); }
+  else if (k >= 0) pick(k, true); else pick(i, was === 'page');
+  H && H.go(view, false);
+}
+$('p-about').addEventListener('scroll', e => { if (view === 'about' && H) H.go('about', small.matches && e.target.scrollTop > innerHeight * .28); }, { passive: true });
+addEventListener('hashchange', route);
+$('me').onclick = e => { e.preventDefault(); home(); };
+const home = () => { if (location.hash) location.hash = ''; else route(); };
+
+/* ---------- gate ---------- */
+function opened() { if (view !== 'gate') return; view = 'hub'; root.classList.add('in'); $('gate').inert = true; route(); if (view === 'hub') settle($('cardTitle'), P[i].name); }
+function enter(fast) { if (H) { H.enter(fast); } opened(); }
+if (H) {
+  const touch = matchMedia('(pointer:coarse)').matches; let down = 0;
+  $('holdText').textContent = 'Hold to enter'; $('hint').textContent = touch ? '' : 'Or hold the space bar';
+  H.hooks({ enter: opened, hold: v => $('ring').style.strokeDashoffset = 1 - v, frame: place });
+  const press = () => { down = performance.now(); H.hold(true); }, let_go = () => { if (!down) return; H.hold(false); if (view === 'gate' && performance.now() - down < 1400) $('holdText').textContent = 'Keep holding'; down = 0; };
+  $('gate').addEventListener('pointerdown', e => { if (!e.target.closest('#skip')) press(); });
+  for (const n of ['pointerup', 'pointercancel', 'blur']) addEventListener(n, let_go);
+  $('gate').addEventListener('contextmenu', e => e.preventDefault());
+  $('hold').addEventListener('click', e => { if (!e.detail && !down && view === 'gate' && e.pointerType === '') enter(true); });
+  addEventListener('keydown', e => { if (view === 'gate' && (e.code === 'Space' || e.code === 'Enter') && e.target !== $('skip')) { e.preventDefault(); if (!e.repeat) press(); } });
+  addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') let_go(); });
+  $('skip').onclick = () => enter(true);
+} else { root.classList.add('nogl'); }
+
+/* ---------- hub: browse by index, arrows, keys, wheel or swipe ---------- */
+P.forEach((p, k) => $('ix' + k).onclick = () => view === 'hub' ? pick(k) : location.hash = p.id);
+$('prev').onclick = () => pick(i - 1); $('next').onclick = () => pick(i + 1);
+addEventListener('keydown', e => {
+  if (e.target.matches?.('input,textarea')) return;
+  if (e.key === 'Escape' && view !== 'hub' && view !== 'gate') home();
+  if (view !== 'hub') return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown') pick(i + 1); if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') pick(i - 1); });
+let wheelAt = 0; addEventListener('wheel', e => { if (view !== 'hub' || Math.abs(e.deltaY) < 12 || performance.now() - wheelAt < 750) return; wheelAt = performance.now(); pick(i + Math.sign(e.deltaY)); }, { passive: true });
+let sx = 0, sy = 0, st = 0;
+$('gl').addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); });
+$('gl').addEventListener('pointerup', e => { if (view !== 'hub') return; const dx = e.clientX - sx, dy = e.clientY - sy, quick = performance.now() - st < 450;
+  if (quick && Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.3) pick(i + (dx < 0 ? 1 : -1)); else if (quick && Math.hypot(dx, dy) < 8) H && H.pulse(); });
+if (H) { addEventListener('pointermove', e => H.move(e.clientX, e.clientY), { passive: true }); addEventListener('pointerup', e => e.pointerType === 'touch' && H.leave()); document.addEventListener('pointerleave', H.leave); }
+
+/* the title follows the hologram on wide screens */
+let lx = 0, ly = 0;
+function place() {
+  if (small.matches || view !== 'hub') return; const [x, y, u] = H.at(), w = innerWidth, cw = $('card').offsetWidth;
+  const cx = Math.min(x + u * 2.35, w - cw - w * .035), cy = Math.max(96, y - u * 1.5);
+  if (Math.abs(cx - lx) + Math.abs(cy - ly) < .4) return; lx = cx; ly = cy;
+  $('card').style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+  const ty = cy + $('cardTitle').offsetHeight * .5; $('leadPath').setAttribute('d', `M${(x + u * 1.1).toFixed(1)} ${(y - u * .35).toFixed(1)}L${(cx - 70).toFixed(1)} ${ty.toFixed(1)}H${(cx - 16).toFixed(1)}`); }
+
+$('copy').onclick = () => navigator.clipboard.writeText('mohsenmohammed937@gmail.com').then(() => { $('copy').textContent = 'Email copied'; }, () => { $('copy').textContent = 'Select the address to copy it'; });
+
+for (const el of pages) el.inert = true; $('hub').inert = true;
+pick(0, true);
+if (!H) enter(true); else if (location.hash.length > 1) route();
+}
+</script>
+</body>
+</html>
