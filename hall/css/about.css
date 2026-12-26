@@ -1,0 +1,55 @@
+/* About and contact. */
+#p-about {
+  background: linear-gradient(90deg, transparent 34%, rgba(5, 7, 12, 0.62) 58%);
+}
+#p-about .wrap {
+  max-width: none;
+  gap: 72px;
+  padding-top: 0;
+}
+#p-about .first {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+}
+#p-about h2 {
+  font-size: clamp(50px, 5.6vw, 92px);
+}
+#p-about .big {
+  font-size: clamp(19px, 2.1vw, 30px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  align-items: center;
+}
+.reach a {
+  line-height: 44px;
+}
+#p-about section {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+}
+@media (min-width: 1021px) {
+  #p-about .wrap {
+    padding-left: 51vw;
+  }
+}
+@media (max-width: 1020px) {
+  #p-about {
+    background: none;
+  }
+  #p-about .first {
+    align-content: end;
+    padding-bottom: 34px;
+    gap: 16px;
+  }
+  #p-about .wrap {
+    background: linear-gradient(transparent 44svh, rgba(5, 7, 12, 0.84) 68svh);
+  }
+}

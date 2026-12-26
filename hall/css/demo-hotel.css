@@ -1,0 +1,83 @@
+/* The SQL console and the table map. */
+#erd {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px clamp(14px, 3vw, 40px);
+}
+#erd svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#erd line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+#erd line.on {
+  stroke: var(--hi);
+  stroke-width: 2.5;
+}
+#erd button {
+  position: relative;
+  background-color: var(--bg);
+  padding: 6px 4px;
+  min-height: 52px;
+  font-size: 15px;
+  line-height: 1.2;
+  justify-content: center;
+  text-align: center;
+  display: block;
+}
+#erd button.on {
+  border-color: var(--hi);
+  color: var(--hi);
+}
+@media (hover: hover) {
+  #erd button.on:hover {
+    color: var(--bg);
+  }
+}
+#cols {
+  color: var(--dim);
+  min-height: 4.7em;
+}
+#cols b {
+  color: var(--ink);
+}
+#sql {
+  width: 100%;
+  height: 12.5em;
+  resize: vertical;
+  background: var(--field);
+  border: 1px solid var(--line);
+  padding: 12px;
+  font:
+    16px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+#out {
+  min-height: 230px;
+}
+#out table {
+  border-collapse: collapse;
+  width: 100%;
+}
+#out th,
+#out td {
+  text-align: left;
+  padding: 8px 18px 8px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+#out th {
+  font-weight: 600;
+}
+#out td.n,
+#out th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

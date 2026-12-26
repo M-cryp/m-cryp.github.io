@@ -1,0 +1,40 @@
+/* The two search trees. */
+#trees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 56px);
+}
+#trees svg {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 34vw, 400px);
+}
+#trees line {
+  stroke: var(--dim);
+  stroke-width: 1.2;
+}
+#trees circle {
+  fill: var(--ink);
+}
+#trees .t line {
+  stroke: var(--hi);
+}
+#trees .t circle {
+  fill: var(--hi);
+}
+#trees strong {
+  display: block;
+  font:
+    300 clamp(72px, 11vw, 150px)/0.85 'Sofia Sans Extra Condensed',
+    'Arial Narrow',
+    sans-serif;
+}
+#trees p {
+  min-height: 3.2em;
+  margin-bottom: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--hi);
+}

@@ -1,0 +1,309 @@
+/* The hall view: top bar, project list, title card, arrows. */
+#top {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  padding: 14px var(--g);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s 0.3s;
+  pointer-events: none;
+}
+.in #top {
+  opacity: 1;
+  visibility: visible;
+}
+#top > * {
+  pointer-events: auto;
+}
+#top::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -34px;
+  pointer-events: none;
+  background: linear-gradient(rgba(5, 7, 12, 0.93) 58%, transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.in:not(.at-hub) #top::before {
+  opacity: 1;
+}
+#me {
+  font:
+    500 25px/44px 'Sofia Sans Extra Condensed',
+    'Arial Narrow',
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#top nav {
+  display: flex;
+  gap: 4px;
+}
+#top nav a {
+  white-space: nowrap;
+  line-height: 44px;
+  padding: 0 12px;
+  text-decoration: none;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0/0 100%;
+  transition:
+    background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.18s;
+}
+@media (hover: hover) {
+  #top nav a:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+}
+#top nav a[aria-current] {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  #me {
+    font-size: 22px;
+  }
+  #top {
+    gap: 6px;
+  }
+  #top nav {
+    gap: 0;
+    margin-right: -7px;
+  }
+  #top nav a {
+    padding: 0 7px;
+  }
+}
+#hub {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s,
+    visibility 0.45s;
+}
+.in.at-hub #hub {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.35s;
+}
+#hub button,
+#hub a {
+  pointer-events: auto;
+}
+.in #index {
+  opacity: 1;
+  visibility: visible;
+}
+#hub::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34vw;
+  background: linear-gradient(90deg, rgba(5, 7, 12, 0.72), transparent);
+}
+#index {
+  position: fixed;
+  z-index: 6;
+  left: var(--g);
+  top: 76px;
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s 0.3s;
+}
+#index .g {
+  min-height: 34px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0 8px;
+}
+#index .g i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--dim);
+}
+#index .set {
+  display: none;
+  padding: 0 0 8px;
+  justify-items: start;
+}
+#index .set.on {
+  display: grid;
+}
+#index .set button {
+  min-height: 32px;
+  padding: 0 10px 0 0;
+  border: 0;
+  color: var(--dim);
+  transition:
+    background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.18s,
+    padding 0.28s;
+}
+#index .g {
+  border: 0;
+  margin-left: -8px;
+}
+#index .set button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 0;
+  background: var(--hi);
+  transform: scale(0);
+  transition: transform 0.25s;
+}
+#index .set button[aria-current] {
+  color: var(--ink);
+}
+#index .set button[aria-current]::before {
+  transform: none;
+}
+@media (hover: hover) {
+  #index .set button:hover {
+    color: var(--bg);
+    padding-left: 10px;
+  }
+  #index .g:hover,
+  #index .g:hover i {
+    color: var(--bg);
+  }
+}
+#lead {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#lead path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+#card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(400px, 33vw);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+#card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -60px -70px;
+  background: radial-gradient(closest-side, rgba(5, 7, 12, 0.62), transparent);
+}
+#card h2 {
+  white-space: nowrap;
+  font-size: clamp(56px, 7.2vw, 120px);
+  line-height: 0.84;
+  margin-left: -0.03em;
+}
+#card p {
+  color: var(--dim);
+  max-width: 34ch;
+  font-size: 18px;
+}
+#hop {
+  position: absolute;
+  right: var(--g);
+  bottom: max(22px, 3.4vh);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#count {
+  margin-right: 8px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  #count {
+    display: none;
+  }
+}
+#hop button {
+  width: 52px;
+  padding: 0;
+  justify-content: center;
+  font-size: 20px;
+}
+@media (max-width: 1020px), (max-aspect-ratio: 102/100) {
+  #lead {
+    display: none;
+  }
+  #hub::before {
+    inset: auto 0 0;
+    width: auto;
+    height: 58%;
+    background: linear-gradient(transparent, rgba(5, 7, 12, 0.86) 62%);
+  }
+  #card::before {
+    display: none;
+  }
+  #index {
+    inset: auto 0 0;
+    padding: 0 var(--g) max(14px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  #index .set,
+  #index .set.on {
+    display: none;
+  }
+  #index .g {
+    min-height: 48px;
+    padding: 0 6px;
+    margin: 0 -6px;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--dim);
+  }
+  #index .g[aria-expanded='true'] {
+    color: var(--hi);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+  .in:not(.at-hub) #index {
+    opacity: 0;
+    visibility: hidden;
+    transition: none;
+  }
+  #card {
+    inset: auto var(--g) calc(68px + env(safe-area-inset-bottom));
+    width: auto;
+    transform: none !important;
+    gap: 12px;
+  }
+  #card h2 {
+    font-size: min(21vw, 128px, 24svh, calc((100vw - 44px) / (var(--n, 14) * 0.305)));
+  }
+  #card p {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  #hop {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}
+.nogl #lead {
+  display: none;
+}

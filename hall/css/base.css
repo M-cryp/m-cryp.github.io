@@ -1,0 +1,138 @@
+/* Colours, type and controls used everywhere. Change the colours here. */
+:root {
+  color-scheme: dark;
+  --bg: #05070c;
+  --ink: #e9eefb;
+  --dim: #a3aec6;
+  --line: #2b3448;
+  --hi: #8cc6ff;
+  --bad: #ff8f7e;
+  --field: #0c111c;
+  --g: max(4vw, 20px);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  color: var(--ink);
+  font:
+    400 17px/1.55 'Sofia Sans',
+    system-ui,
+    sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+h1,
+h2 {
+  font:
+    300 clamp(48px, 6.4vw, 104px)/0.9 'Sofia Sans Extra Condensed',
+    'Arial Narrow',
+    sans-serif;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-wrap: balance;
+}
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0/0 100%;
+  transition:
+    background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.18s;
+}
+button[aria-pressed='true'],
+button.go,
+.btn.go {
+  background-size: 100% 100%;
+  color: var(--bg);
+  border-color: var(--ink);
+}
+@media (hover: hover) {
+  button:hover,
+  .btn:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+  button.go:hover,
+  .btn.go:hover {
+    background-size: 0 100%;
+    color: var(--ink);
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 3px;
+}
+.dim {
+  color: var(--dim);
+}
+.hi {
+  color: var(--hi);
+}
+.bad {
+  color: var(--bad);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scroll {
+  overflow-x: auto;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

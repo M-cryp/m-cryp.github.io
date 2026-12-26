@@ -1,0 +1,140 @@
+/* Project links, and pictures of a project's interface. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 19px;
+  text-decoration: none;
+}
+.links span {
+  text-decoration: underline;
+  text-decoration-color: var(--hi);
+}
+.links a::after {
+  content: '↗';
+  margin-left: 7px;
+  color: var(--hi);
+  transition: transform 0.25s;
+}
+@media (hover: hover) {
+  .links a:hover::after {
+    transform: translate(3px, -3px);
+  }
+}
+
+.screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  border-color: color-mix(in srgb, var(--hi) 32%, transparent);
+  background: rgba(5, 7, 12, 0.6);
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 0 100% 0);
+}
+/* The bright line that draws the picture on its way down. */
+.screen::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--hi);
+  box-shadow: 0 0 22px 4px var(--hi);
+  opacity: 0;
+}
+.screen.scan img {
+  clip-path: inset(0);
+  animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.screen.scan::after {
+  animation: scan 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(1.7);
+  }
+}
+@keyframes scan {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.tabs button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hi);
+  text-underline-offset: 8px;
+}
+@media (hover: hover) {
+  .tabs button:hover {
+    color: var(--ink);
+  }
+}
+
+#viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  cursor: zoom-out;
+  background: rgba(5, 7, 12, 0.94);
+}
+#viewer[open] {
+  display: grid;
+}
+#viewer img {
+  margin: auto;
+  width: min(94vw, 150dvh);
+}
+/* On a phone held upright the picture is taller than the screen is wide: slide it sideways. */
+@media (max-aspect-ratio: 1/1) {
+  #viewer img {
+    width: auto;
+    height: 62dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.scan img,
+  .screen.scan::after {
+    animation: none;
+  }
+}
