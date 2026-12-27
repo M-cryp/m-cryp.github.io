@@ -52,6 +52,11 @@ function selectProject(index, animateTitle = true) {
   $('count').textContent = `${current + 1} of ${count}`;
   $('cardText').textContent = project.text;
   $('open').href = '#' + project.id;
+  $('site').hidden = !project.site;
+  if (project.site) {
+    $('site').firstElementChild.textContent = project.site[0];
+    $('site').href = project.site[1];
+  }
   $('cardTitle').style.setProperty('--n', project.name.length); // the title shrinks to fit phones
   if (animateTitle) settleText($('cardTitle'), project.name);
   else $('cardTitle').textContent = project.name;

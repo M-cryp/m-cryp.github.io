@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyBook, a demo by Mohammed Mohsen</title>
+  <meta name="description" content="A flight booking system built for a software engineering course. Python, FastAPI and SQLite, running in your browser. No real flights or payments.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?164a88b3">
+  <link rel="stylesheet" href="demo.css?164a88b3">
+</head>
+<body class="waiting">
+  <!-- Only in the online demo: the first screen -->
+  <div id="welcome">
+    <div>
+      <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14l9-3V5.5a1.5 1.5 0 0 1 3 0V11l8 3v2l-8-2v4l2 1.5V21l-3.5-1L9 21v-1.5L11 18v-4l-9 2z"/></svg>SkyBook</h1>
+      <p>A flight booking system by Mohammed Mohsen, built for a software engineering course.</p>
+      <p class="quiet">The flights and the money are not real. Python and the database run inside this tab, so nothing you type is sent anywhere, and a refresh starts over.</p>
+      <div class="enter">
+        <button data-enter="customer" class="primary">Enter as a customer</button>
+        <button data-enter="admin">Enter as the admin</button>
+        <button data-enter="guest">Look around without an account</button>
+      </div>
+      <progress max="3" value="0" aria-labelledby="step"></progress>
+      <p id="step" role="status">Loading Python</p>
+      <a href="../hall/#skybook">Back to the portfolio</a>
+    </div>
+  </div>
+
+  <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <aside class="sidebar">
+    <button class="logo" data-page="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14l9-3V5.5a1.5 1.5 0 0 1 3 0V11l8 3v2l-8-2v4l2 1.5V21l-3.5-1L9 21v-1.5L11 18v-4l-9 2z"/></svg>SkyBook</button>
+    <nav id="nav"></nav>
+    <a class="portfolio" href="../hall/#skybook">Back to the portfolio</a>
+  </aside>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <!-- Search Flights -->
+    <section id="search">
+      <h1>Find a flight</h1>
+      <form id="searchForm" class="card grid">
+        <label>From <select name="origin" required></select></label>
+        <label>To <select name="destination" required></select></label>
+        <label>Departure <input name="date" type="date" required></label>
+        <label>Return (optional) <input name="returnDate" type="date"></label>
+        <label>Passengers
+          <select name="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+        <div class="actions">
+          <button class="primary">Search</button>
+          <button type="button" data-action="swap">Swap countries</button>
+        </div>
+      </form>
+      <div id="nearDays" class="days"></div>
+      <form id="resultsFilter" class="card grid" hidden>
+        <label>Sort by
+          <select name="sort"><option value="price">Lowest price</option><option value="early">Earliest departure</option><option value="fast">Shortest flight</option></select></label>
+        <label>Departure time
+          <select name="departure"><option value="">Any time</option><option value="morning">Before 12:00</option><option value="afternoon">12:00 to 18:00</option><option value="evening">After 18:00</option></select></label>
+        <label>Maximum price (EGP) <input name="maxPrice" type="number" min="0" step="500" placeholder="Any price"></label>
+      </form>
+      <datalist id="countries"></datalist> <!-- all the lists are filled from the database by app.js -->
+      <div id="results"></div>
+      <div id="deals"></div>
+    </section>
+
+    <!-- Book Flight: passengers, seats and price -->
+    <section id="booking" hidden>
+      <h1>Complete your booking</h1>
+      <div class="split">
+        <form id="bookingForm" class="card">
+          <div id="bookingRoute"></div>
+          <div class="pair">
+            <label>Passengers <select name="count"></select></label>
+            <label>Cabin <select name="cabin"><option>Economy</option><option value="Business">Business (2 × price)</option></select></label>
+          </div>
+          <div id="passengers" class="pair"></div>
+          <h2>Extras for each passenger</h2>
+          <div id="extras" class="pair"></div>
+          <h2>Seats</h2>
+          <p id="seatHint" class="muted" role="status"></p>
+          <div id="seatMap"></div>
+        </form>
+        <div class="card summary">
+          <h2>Price</h2>
+          <div id="quote" class="totals"></div>
+          <form id="promoForm" class="promo">
+            <label>Promo code <input name="promoCode" maxlength="20" autocomplete="off"></label>
+            <button>Apply</button>
+          </form>
+          <form id="walletForm" hidden>
+            <label class="check"><input type="checkbox" name="useWallet"> <span id="walletText"></span></label>
+          </form>
+          <button class="primary" form="bookingForm">Confirm booking</button>
+          <p class="muted">Free cancellation until 24 hours before departure. After that you get half of the price back. Refunds go to your SkyBook wallet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticket -->
+    <section id="ticket" hidden>
+      <div class="title">
+        <h1 id="ticketTitle">Your ticket</h1>
+        <div class="actions">
+          <button class="primary" data-action="print">Print or save as PDF</button>
+          <button data-page="myBookings">Back to my bookings</button>
+        </div>
+      </div>
+      <div id="ticketPaper"></div>
+    </section>
+
+    <!-- Saved Flights -->
+    <section id="saved" hidden>
+      <h1>Saved flights</h1>
+      <div id="savedList"></div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" hidden>
+      <h1>Profile</h1>
+      <div id="loyalty" class="numbers"></div>
+      <div class="two">
+        <form id="profileForm" class="card">
+          <h2>Your details</h2>
+          <label>Name <input name="name" maxlength="80" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" disabled></label>
+          <div class="actions"><button class="primary">Save changes</button></div>
+        </form>
+        <form id="passwordForm" class="card">
+          <h2>Change password</h2>
+          <label>Current password <input name="oldPassword" type="password" autocomplete="current-password" required></label>
+          <label>New password (6 characters or more)
+            <input name="newPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+          <div class="actions"><button class="primary">Change password</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- View Flight Details -->
+    <section id="details" hidden></section>
+
+    <!-- Login and Register Account -->
+    <section id="login" class="narrow" hidden>
+      <h1>Log in</h1>
+      <form id="loginForm" class="card">
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Log in</button>
+      </form>
+      <p>New here? <button class="link" data-page="register">Create an account</button></p>
+      <p id="demoAccounts">Demo accounts: <button class="link" data-as="customer">customer</button> or <button class="link" data-as="admin">admin</button></p>
+    </section>
+
+    <section id="register" class="narrow" hidden>
+      <h1>Create an account</h1>
+      <form id="registerForm" class="card">
+        <label>Name <input name="name" maxlength="80" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password (6 characters or more)
+          <input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+        <button class="primary">Create account</button>
+      </form>
+      <p>Have an account? <button class="link" data-page="login">Log in</button></p>
+    </section>
+
+    <!-- View My Bookings and Cancel Booking -->
+    <section id="myBookings" hidden>
+      <h1>My bookings</h1>
+      <form id="bookingTabs" class="tabs">
+        <label><input type="radio" name="tab" value="" checked>All</label>
+        <label><input type="radio" name="tab" value="Upcoming">Upcoming</label>
+        <label><input type="radio" name="tab" value="Finished">Finished</label>
+        <label><input type="radio" name="tab" value="Cancelled">Cancelled</label>
+      </form>
+      <div id="myBookingsList"></div>
+    </section>
+
+    <!-- Admin: flights and availability, Add Flight, Edit Flight -->
+    <section id="adminFlights" hidden>
+      <div class="title">
+        <h1>Flights and availability</h1>
+        <button class="primary" data-action="add">Add flight</button>
+      </div>
+      <form id="flightForm" class="card grid" hidden>
+        <h2 id="flightFormTitle">Add flight</h2>
+        <input name="flightId" type="hidden">
+        <label>Flight number <input name="flightNumber" required></label>
+        <label>From <input name="origin" list="countries" required></label>
+        <label>To <input name="destination" list="countries" required></label>
+        <label>Departure <input name="departureTime" type="datetime-local" required></label>
+        <label>Arrival <input name="arrivalTime" type="datetime-local" required></label>
+        <label>Price (EGP) <input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Total seats <input name="totalSeats" type="number" min="1" required></label>
+        <div class="actions">
+          <button class="primary">Save flight</button>
+          <button type="button" data-action="closeForm">Close</button>
+        </div>
+      </form>
+      <form id="filterForm" class="card row">
+        <label>Country or flight number <input name="text" placeholder="France"></label>
+        <label>Date <input name="date" type="date"></label>
+        <label>Availability
+          <select name="availability">
+            <option value="">All flights</option>
+            <option>Available</option><option>Few seats</option><option>Full</option><option>Cancelled</option>
+          </select></label>
+        <button type="reset">Show all</button>
+      </form>
+      <div id="adminFlightsList" class="compact"></div>
+    </section>
+
+    <!-- Admin: View All Bookings -->
+    <section id="allBookings" hidden>
+      <div class="title">
+        <h1>All bookings</h1>
+        <button data-action="download">Download CSV</button>
+      </div>
+      <form id="bookingsFilter" class="card grid">
+        <label>Reference, customer, flight or country <input name="text"></label>
+        <label>Status
+          <select name="status"><option value="">All</option><option>Confirmed</option><option>Cancelled</option></select></label>
+      </form>
+      <div id="allBookingsList"></div>
+    </section>
+
+    <!-- Explore -->
+    <section id="explore" hidden>
+      <h1>Explore by budget</h1>
+      <form id="exploreForm" class="card grid">
+        <label>From <select name="origin"></select></label>
+        <label>Budget: <b id="budget"></b>
+          <input name="maxPrice" type="range" min="2500" max="60000" step="500" value="10000"></label>
+      </form>
+      <div id="exploreList"></div>
+    </section>
+
+    <!-- Flight Status -->
+    <section id="status" hidden>
+      <h1>Flight status</h1>
+      <form id="statusForm" class="card row">
+        <label>Flight number <input name="flightNumber" placeholder="SK101" required></label>
+        <button class="primary">Show status</button>
+      </form>
+      <div id="statusResult"></div>
+    </section>
+
+    <!-- Wallet -->
+    <section id="wallet" hidden>
+      <h1>Wallet</h1>
+      <div id="walletBalance" class="numbers"></div>
+      <div id="walletMoves"></div>
+    </section>
+
+    <!-- Change Flight -->
+    <section id="change" hidden>
+      <h1>Change your flight</h1>
+      <div id="changeNow" class="card"></div>
+      <h2 class="section">Other flights on this route</h2>
+      <div id="changeList"></div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications" hidden>
+      <h1>Notifications</h1>
+      <div id="notificationsList"></div>
+    </section>
+
+    <!-- Support: the customer writes, the admin answers -->
+    <section id="help" hidden>
+      <h1>Support</h1>
+      <div id="support">
+        <div id="conversations" class="card" hidden></div>
+        <div class="card">
+          <div id="chat"></div>
+          <form id="messageForm" class="promo">
+            <label>Message <input name="text" maxlength="1000" pattern=".*\S.*" autocomplete="off" required></label>
+            <button class="primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin: Customers -->
+    <section id="customers" hidden>
+      <h1>Customers</h1>
+      <div id="customersList"></div>
+    </section>
+
+    <!-- Admin: Dashboard -->
+    <section id="dashboard" hidden>
+      <h1>Dashboard</h1>
+      <div id="dashboardNumbers" class="numbers three"></div>
+      <div class="two">
+        <div class="card"><h2>Bookings in the last 7 days</h2><div id="bookingsByDay"></div></div>
+        <div class="card"><h2>Most booked routes</h2><div id="topRoutes"></div></div>
+      </div>
+    </section>
+
+    <!-- Admin: Promo Codes -->
+    <section id="promos" hidden>
+      <h1>Promo codes</h1>
+      <form id="addPromoForm" class="card row">
+        <label>Code <input name="code" pattern="[A-Za-z0-9]{3,20}" title="3 to 20 letters or numbers" required></label>
+        <label>Discount % <input name="percent" type="number" min="1" max="90" required></label>
+        <label>Expires on <input name="expiresOn" type="date" required></label>
+        <button class="primary">Add code</button>
+      </form>
+      <div id="promosList"></div>
+    </section>
+  </main>
+
+  <div id="compareBar" hidden>
+    <span id="compareCount" role="status"></span>
+    <button id="compareOpen" class="primary" data-action="openCompare">Compare</button>
+    <button data-action="clearCompare">Clear</button>
+  </div>
+
+  <dialog id="compareDialog" class="wide" aria-labelledby="compareTitle">
+    <h2 id="compareTitle">Compare flights</h2>
+    <div id="compareTable" class="table"></div>
+    <button data-action="closeDialog">Close</button>
+  </dialog>
+
+  <dialog id="reviewDialog" aria-labelledby="reviewTitle">
+    <form id="reviewForm">
+      <h2 id="reviewTitle">Review your trip</h2>
+      <input name="bookingId" type="hidden">
+      <label>Rating
+        <select name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - OK</option><option value="2">2 - Bad</option><option value="1">1 - Very bad</option></select></label>
+      <label>Comment (optional) <textarea name="comment" rows="4" maxlength="500"></textarea></label>
+      <div class="actions">
+        <button class="primary">Save review</button>
+        <button type="button" data-action="closeDialog">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passengersDialog" aria-labelledby="passengersTitle">
+    <h2 id="passengersTitle"></h2>
+    <div id="passengersList"></div>
+    <button data-action="closeDialog">Close</button>
+  </dialog>
+
+  <script src="demo.js?164a88b3"></script>
+  <script src="features.js?164a88b3"></script>
+  <script src="services.js?164a88b3"></script>
+  <script src="app.js?164a88b3"></script>
+</body>
+</html>

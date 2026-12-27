@@ -34,8 +34,11 @@ const factsHTML = (facts) =>
 const rowsHTML = (rows) =>
   `<section class="labs">${rows.map(([title, text]) => `<div><h3>${title}</h3><p>${text}</p></div>`).join('')}</section>`;
 
-const linksHTML = (links) =>
-  `<div class="links">${links.map(([label, address]) => `<a href="${address}" target="_blank" rel="noopener"><span>${label}</span></a>`).join('')}</div>`;
+const linkHTML = ([label, address], style = '') =>
+  `<a class="${style}" href="${address}" target="_blank" rel="noopener"><span>${label}</span></a>`;
+
+const linksHTML = ({ site, links = [] }) =>
+  `<div class="links">${site ? linkHTML(site, 'btn go') : ''}${links.map((link) => linkHTML(link)).join('')}</div>`;
 
 const screensHTML = (screens) => `
   <section class="screens">
@@ -69,9 +72,10 @@ export function buildPages() {
   $('allTitle').textContent = `All ${PROJECTS.length} projects`;
 
   // Links go under the facts, pictures go first on the right
-  for (const { id, links, screens } of PROJECTS) {
+  for (const project of PROJECTS) {
+    const { id, site, links, screens } = project;
     const page = $('p-' + id);
-    if (links) page.querySelector('.about').insertAdjacentHTML('beforeend', linksHTML(links));
+    if (site || links) page.querySelector('.about').insertAdjacentHTML('beforeend', linksHTML(project));
     if (screens) page.querySelector('.work').insertAdjacentHTML('afterbegin', screensHTML(screens));
   }
 

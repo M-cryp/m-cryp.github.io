@@ -2,28 +2,43 @@
 .links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px 28px;
 }
-.links a {
+.links [hidden] {
+  display: none;
+}
+.links a:not(.btn) {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   font-size: 19px;
   text-decoration: none;
 }
-.links span {
+.links :not(.btn) > span {
   text-decoration: underline;
   text-decoration-color: var(--hi);
 }
-.links a::after {
+.links a[target]::after {
   content: '↗';
   margin-left: 7px;
   color: var(--hi);
   transition: transform 0.25s;
 }
+.links a.btn[target]::after {
+  color: inherit;
+}
 @media (hover: hover) {
-  .links a:hover::after {
+  .links a[target]:hover::after {
     transform: translate(3px, -3px);
+  }
+}
+
+/* On phones the arrows sit next to "View project", so the website gets its own line. */
+@media (max-width: 1020px), (max-aspect-ratio: 102/100) {
+  #card .links {
+    flex-direction: column-reverse;
+    align-items: flex-start;
   }
 }
 

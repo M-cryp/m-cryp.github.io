@@ -12,7 +12,8 @@
 //   say     the bold line      body  the paragraph      facts  the small table
 //   rows    simple points, as [title, text]
 //   work    HTML for the right side. data-demo="name" starts js/demos/name.js
-//   links   links to the running project or its code, as [label, address]
+//   site    the project itself, online, as [label, address]. Shown in the hall and on the page
+//   links   other links, such as the code, as [label, address]
 //   screens pictures of the interface, as [label, file name in assets/screens without .webp]
 //   page    true when the page is written by hand in index.html
 export const GROUPS = ['Backend', 'C++', 'Systems', 'Web'];
@@ -27,6 +28,7 @@ export const PROJECTS = [
     page: true,
     tech: 'Python, FastAPI, SQLite',
     text: 'A flight booking system that never sells the same seat twice.',
+    site: ['Open website', 'https://m-cryp.github.io/skybook/'],
     screens: [
       ['Search', 'skybook-search'],
       ['Seats', 'skybook-seats'],
@@ -333,10 +335,8 @@ export const PROJECTS = [
       ['Built with', 'Python, SVG, GitHub Actions'],
       ['Made with', 'Claude'],
     ],
-    links: [
-      ['Live', 'https://github.com/M-cryp'],
-      ['Code', 'https://github.com/M-cryp/M-cryp'],
-    ],
+    site: ['Open profile', 'https://github.com/M-cryp'],
+    links: [['Code', 'https://github.com/M-cryp/M-cryp']],
     work: `<section><h3>One of the cards</h3><img src="assets/github-card.svg" alt="Animated header card from my GitHub profile" style="width:100%;height:auto;display:block" loading="lazy"></section>`,
   },
   {
@@ -354,10 +354,8 @@ export const PROJECTS = [
       ['Built with', 'HTML, CSS, JavaScript, Canvas'],
       ['Made with', 'Claude'],
     ],
-    links: [
-      ['Live', 'https://m-cryp.github.io/'],
-      ['Code', 'https://github.com/M-cryp/m-cryp.github.io'],
-    ],
+    site: ['Open website', 'https://m-cryp.github.io/'],
+    links: [['Code', 'https://github.com/M-cryp/m-cryp.github.io']],
     screens: [
       ['Tree', 'terminal-tree'],
       ['Sorted', 'terminal-sorted'],
@@ -385,7 +383,7 @@ export const PROJECTS = [
     ],
     work: `<section><h3>Live from your device</h3><div data-demo="this-hall"></div></section>`,
     links: [
-      ['Live', 'https://m-cryp.github.io/hall/'],
+      ['Website', 'https://m-cryp.github.io/hall/'],
       ['Code', 'https://github.com/M-cryp/m-cryp.github.io/tree/main/hall'],
     ],
   },

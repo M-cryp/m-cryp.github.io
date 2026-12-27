@@ -79,10 +79,12 @@ Add an object to the list in `js/data/projects.js`. The list, the arrows, the pa
 ### Add links and pictures to a project
 
 ```js
-links: [['Live', 'https://example.com/'], ['Code', 'https://github.com/M-cryp/my-project']],
+site: ['Open website', 'https://example.com/'],
+links: [['Code', 'https://github.com/M-cryp/my-project']],
 screens: [['Home', 'my-project-home'], ['Settings', 'my-project-settings']],
 ```
 
+`site` is the project itself, online: it becomes a button in the hall and on the page.
 Save each picture in `assets/screens/` as a `.webp` file with that name, 1600 by 1000 pixels.
 Link only to a public GitHub repository, because visitors get a 404 page for a private one.
 
