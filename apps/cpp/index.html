@@ -4,21 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C++ projects</title>
-  <meta name="description" content="C++ programs by Mohammed Mohsen, each one running in the browser with a simple interface.">
+  <meta name="description" content="Eight C++ projects by Mohammed Mohsen, each one running in the browser.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <style>
+    main { margin: 0 auto; }
+    a.card { display: block; color: var(--text); text-decoration: none; }
+    a.card:hover { background: rgb(255 255 255 / .1); }
+    a.card svg { width: 26px; height: 26px; margin-bottom: 14px; color: var(--gold); }
+    a.card b { display: block; font-size: 18px; font-weight: 600; }
+    a.card span { color: var(--muted); }
+  </style>
+  <script>
+    // Addresses from when all the programs shared one page
+    const moved = { '#booking': 'hotel-booking', '#pharmacy': 'pharmacy', '#admission': 'admission', '#linked-list': 'linked-list', '#sorting': 'sort-timing', '#calculators': 'calculators', '#structures': 'data-structures', '#classes': 'classes' };
+    if (moved[location.hash]) location.replace(`../${moved[location.hash]}/`);
+  </script>
 </head>
 <body>
   <div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
-  <aside class="sidebar">
-    <button class="logo" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>C++ projects</button>
-    <nav id="nav"></nav>
-  </aside>
-  <main id="page" tabindex="-1"></main>
-
-  <script src="run.js"></script>      <!-- runs a C++ program -->
-  <script src="projects.js"></script> <!-- the five bigger programs -->
-  <script src="practice.js"></script> <!-- the short ones -->
-  <script src="app.js"></script>      <!-- the menu and the pages -->
+  <main>
+    <h1>C++ projects</h1>
+    <p class="lead">Eight projects, each with its own site. The C++ code runs in the page, and nothing you type leaves it.</p>
+    <div class="two">
+      <a class="card" style="--gold:#e3c07a" href="../hotel-booking/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6h16v14M4 14h16M8 10h3M13 10h3M10 20v-6M14 20v-6"/></svg><b>Hotel booking</b><span>Book rooms, add meals, spa and cars, and check out with one bill.</span></a>
+      <a class="card" style="--gold:#7be6e0" href="../pharmacy/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l12 12a4 4 0 0 1-6 5L3 10a4 4 0 0 1 5-6zM14 10l-6 6"/></svg><b>Pharmacy</b><span>A counter, a stock room and a search tree, on a stack, a queue and a binary search tree.</span></a>
+      <a class="card" style="--gold:#9db8ff" href="../admission/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/></svg><b>Admission</b><span>Apply to a university. The highest grade chooses first.</span></a>
+      <a class="card" style="--gold:#f5a3d4" href="../linked-list/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg><b>Linked list</b><span>Change a doubly linked list and watch its pointers.</span></a>
+      <a class="card" style="--gold:#ffb27a" href="../sort-timing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5M10 20v-9M15 20V8M20 20V4"/></svg><b>Sort timing</b><span>Race six sorting algorithms, or watch one step by step.</span></a>
+      <a class="card" style="--gold:#a6e3a1" href="../calculators/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 12h1M14 12h1M9 16h1M14 16h1"/></svg><b>Calculators</b><span>Age, GPA, medicine and units, with a history.</span></a>
+      <a class="card" style="--gold:#8cc6ff" href="../data-structures/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg><b>Data structures</b><span>Stack, queue, search tree, AVL tree, heap and hash table, drawn as they change.</span></a>
+      <a class="card" style="--gold:#c9b8ff" href="../classes/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b>Classes</b><span>Objects, constructors, inheritance and polymorphism you can try.</span></a>
+    </div>
+    <p style="margin-top:28px"><a href="../../hall/#all" style="color:var(--gold)">Back to the portfolio</a></p>
+  </main>
 </body>
 </html>
