@@ -88,7 +88,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44
 #tests{list-style:none;margin:0;padding:0 0 18px;columns:2 300px;column-gap:40px;font-size:14px;color:var(--dim)}
 </style>
 <section class="band" id="skybook"><div class="in">
-  <div class="lead"><h2>SkyBook</h2><p>A flight booking system, my individual software engineering project at university. Python and FastAPI on the back, SQLite underneath, plain JavaScript in front, with flights between 80 countries.</p></div>
+  <div class="lead"><h2>SkyBook</h2><p>A flight booking system, my individual software engineering project at university. Python and FastAPI on the back, SQLite underneath, plain JavaScript in front, with flights between 80 countries. <a href="skybook/">Open the live demo</a></p></div>
   <div class="two">
     <div class="stackv" id="race">
       <h3>Two customers, one seat left</h3>
@@ -105,7 +105,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44
     </div>
   </div>
   <div>
-    <details><summary>25 of 25 unit tests pass</summary><ul id="tests"></ul></details>
+    <details><summary>78 of 78 unit tests pass</summary><ul id="tests"></ul></details>
     <details><summary>How passwords are stored</summary><p class="dim" style="padding-bottom:18px">Each one gets its own random salt and 600,000 rounds of PBKDF2-SHA256, and logins are compared in constant time. The plain password never reaches the database.</p></details>
   </div>
 </div></section>
@@ -120,7 +120,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:44
 #out{min-height:230px}#out table{border-collapse:collapse;font-size:14px;width:100%}#out th,#out td{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}#out th{font-weight:600}#out td.n,#out th.n{text-align:right}
 </style>
 <section class="band" id="hotel"><div class="in">
-  <div class="lead"><h2>Hotel Management System</h2><p>A database course project: 9 tables normalised to 4NF, 27 queries, and a 6-page Streamlit app on top. This is the project's schema, running in your browser on made-up guests. Query it, change it or try to break it. Reloading resets everything.</p></div>
+  <div class="lead"><h2>Hotel Management System</h2><p>A database course project: 9 tables normalised to 4NF, 27 queries, and a 7-page web app on top. This is the project's schema, running in your browser on made-up guests. Query it, change it or try to break it. Reloading resets everything. <a href="apps/hotel/">Open the full app</a></p></div>
   <div class="two">
     <div class="stackv">
       <h3>Ask it something</h3>
@@ -394,7 +394,7 @@ function api(w){
   WHO.forEach((_,i)=>$('who'+i).onclick=()=>{api(i);$('who'+i).focus()});
   $('api').innerHTML=API.map(([m,p,c])=>{const s=c[w],t=s===200?'OK':s===401?'Please log in first':c===CUS?'Only customers can do this':'Only admins can do this';return`<li><span class="dim">${m}</span><b>${p}</b><span class="${s===200?'hi':'bad'}">${s} ${t}</span></li>`}).join('')}
 api(1);
-$('tests').innerHTML=["User is abstract","Register Account","Same email is rejected","Login with wrong password fails","Login","Logout","Admin is loaded as Admin","Add Flight","Same flight number is rejected","Edit Flight","Search Flights","Search with no results","View Flight Details","Book Flight","Seat was reserved","No seats left","Last seat can't be booked twice","View My Bookings","View All Bookings","Can't cancel another customer's booking","Cancel Booking","Seat was released","Can't cancel twice","More seats: 5 total, 4 available","Total seats can't go below booked seats"].map(t=>`<li>${esc(t)}</li>`).join('');
+$('tests').innerHTML=["User is abstract", "Register Account", "Same email is rejected", "Login with wrong password fails", "Login", "Logout", "Admin is loaded as Admin", "Add Flight", "Same flight number is rejected", "Edit Flight", "Search Flights", "Search with no results", "View Flight Details", "Book Flight", "Seat was reserved", "No seats left", "Last seat can't be booked twice", "View My Bookings", "View All Bookings", "Can't cancel another customer's booking", "Cancel Booking", "Seat was released", "Can't cancel twice", "More seats: 5 total, 4 available", "Total seats can't go below booked seats", "First 2 rows are Business", "Same promo code is rejected", "Wrong promo code is rejected", "2 Business seats with 20% off cost 3200", "2 seats were reserved", "A taken seat is rejected", "A seat of another cabin is rejected", "A rejected booking keeps the seats", "The first free seat is chosen automatically", "A promo code that is off is rejected", "Loyalty level 2 gives 5%", "The discount is in the price", "Save flight once", "Remove saved flight", "Half refund in the last 24 hours", "No review before the trip", "Can't cancel after departure", "Can't book after departure", "Another customer can't review", "Review the trip", "Only one review", "Reviews of the route", "Passenger list", "Cancel flight", "Everyone gets a full refund", "A cancelled flight is not in the search", "A cancelled flight can't be booked", "Dashboard", "Wrong old password", "Change password", "Refunds are in the wallet", "Extras are for each passenger", "Pay with the wallet", "Can't spend more than the balance", "Booking sends a notification", "Read notifications", "Change options", "Can't move to another route", "Another customer can't change it", "Booking moved with its seats", "Seats moved", "The difference is in the wallet", "Check-in is closed 6 days before", "Time change notification", "Price drop notification", "Flight status", "Can't change in the last 24 hours", "Check in once", "Can't reply to nobody", "Support chat", "Blocked customer is logged out", "Blocked customer can't log in", "Unblocked customer can log in"].map(t=>`<li>${esc(t)}</li>`).join('');
 
 /* ---------- Hotel: the schema, running on SQLite in the page ---------- */
 const SCHEMA=`PRAGMA foreign_keys = ON;
