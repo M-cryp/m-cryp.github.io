@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study guides, by Mohammed Mohsen</title>
+  <meta name="description" content="Write notes on the left and get a formatted page on the right. A browser version of what my Python scripts do with ReportLab.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200..800&family=Sofia+Sans:wght@300..800&display=swap">
+  <link rel="stylesheet" href="../../hall/css/base.css">
+  <link rel="stylesheet" href="../../hall/css/pages.css">
+  <link rel="stylesheet" href="../../hall/css/demos.css">
+  <link rel="stylesheet" href="../shared/app.css">
+</head>
+<body>
+  <header class="bar"><h1>Study guides</h1><a href="../../hall/#study-guides">Back to the portfolio</a></header>
+  <main>
+    <p>Write notes on the left and get a formatted page on the right. A browser version of what my Python scripts do with ReportLab.</p>
+    <div id="box"></div>
+  </main>
+  <script type="module">
+    import start from '../../hall/js/demos/study-guides.js';
+    start(document.getElementById('box'));
+  </script>
+</body>
+</html>

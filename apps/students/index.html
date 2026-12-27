@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student system, by Mohammed Mohsen</title>
+  <meta name="description" content="A plain search tree next to an AVL tree.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200..800&family=Sofia+Sans:wght@300..800&display=swap">
+  <link rel="stylesheet" href="../../hall/css/base.css">
+  <link rel="stylesheet" href="../../hall/css/pages.css">
+  <link rel="stylesheet" href="../../hall/css/demo-students.css">
+  <link rel="stylesheet" href="../shared/app.css">
+</head>
+<body>
+  <header class="bar"><h1>Student system</h1><a href="../../hall/#students">Back to the portfolio</a></header>
+  <main>
+    <p>My C++ project keeps student records in an AVL tree. This shows why: add students in ID order and compare.</p>
+          <section>
+            <h3>Add students and compare</h3>
+            <div>
+              <label for="n">Students added in ID order: <b id="nv"></b></label
+              ><input type="range" id="n" min="3" max="63" value="31" />
+            </div>
+            <div id="trees">
+              <div>
+                <strong id="s1"></strong>
+                <p class="dim">steps to reach the newest student in a plain search tree</p>
+                <svg id="t1" aria-hidden="true"></svg>
+              </div>
+              <div>
+                <strong id="s2" class="hi"></strong>
+                <p class="dim">steps at most in the AVL tree</p>
+                <svg id="t2" aria-hidden="true"></svg>
+              </div>
+            </div>
+          </section>
+        
+  </main>
+  <script type="module">
+    import { startStudents } from '../../hall/js/demos/students.js';
+    startStudents();
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* The frame around every small app: a line on top, the app below. Colours come from hall/css/base.css. */
+html,
+body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 14px var(--g);
+  border-bottom: 1px solid var(--line);
+}
+.bar a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.bar h1 {
+  font-size: 34px;
+  line-height: 1.2;
+}
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px var(--g) 72px;
+  display: grid;
+  gap: 26px;
+}
+main input:not([type='range']),
+main textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font-size: 16px;
+}
+form label {
+  display: grid;
+  gap: 5px;
+}
+
+/* The window a console program runs in */
+.console {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: min(66vh, 640px);
+  border: 1px solid var(--line);
+  background: var(--field);
+  font:
+    16px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.console output {
+  overflow: auto;
+  padding: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.console output b {
+  color: var(--hi);
+  font-weight: 400;
+}
+.console form {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-left: 18px;
+}
+.console form input {
+  border: 0;
+  background: none;
+  outline: 0;
+  font: inherit;
+}
+.console form:focus-within {
+  box-shadow: inset 0 2px var(--hi);
+}
+.answer {
+  white-space: pre-wrap;
+}

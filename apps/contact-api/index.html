@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact API, by Mohammed Mohsen</title>
+  <meta name="description" content="A contact form service running in the browser.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200..800&family=Sofia+Sans:wght@300..800&display=swap">
+  <link rel="stylesheet" href="../../hall/css/base.css">
+  <link rel="stylesheet" href="../../hall/css/pages.css">
+  <link rel="stylesheet" href="../../hall/css/demos.css">
+  <link rel="stylesheet" href="../shared/app.css">
+</head>
+<body>
+  <header class="bar"><h1>Contact API</h1><a href="../../hall/#contact-api">Back to the portfolio</a></header>
+  <main>
+    <p>This runs the project's own <a href="server.js">server.js</a> in the page. The database and the mail service are stand-ins, so nothing is really sent.</p>
+    <div class="duo">
+      <form id="send" class="stack">
+        <label>Name <input name="name" value="Sara"></label>
+        <label>Email <input name="email" value="sara@example.com"></label>
+        <label>Subject <input name="subject" value="A backend for my shop"></label>
+        <label>Message <textarea name="message" rows="3"></textarea></label>
+        <div class="row"><button class="go">Send</button><button type="button" id="mail" aria-pressed="false">Break the mail service</button></div>
+      </form>
+      <div class="stack" aria-live="polite">
+        <h3>What the API answers</h3><pre class="answer" id="answer">Send the form to see.</pre>
+        <h3>What the database keeps</h3><pre class="answer" id="stored">Nothing yet.</pre>
+        <h3>The email</h3><pre class="answer" id="letter">Nothing yet.</pre>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="run.js"></script>
+</body>
+</html>
