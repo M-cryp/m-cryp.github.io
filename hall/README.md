@@ -1,6 +1,6 @@
 # The hall
 
-My 3D portfolio: an Egyptian hall at night whose columns are server racks, and a hologram for each of 20 projects.
+My 3D portfolio: an Egyptian hall at night whose columns are server racks, and a hologram for each of 21 projects.
 Plain HTML, CSS and JavaScript with [three.js](https://threejs.org). There is nothing to install or build: save a file, refresh the page.
 
 Online at https://m-cryp.github.io/hall/
@@ -27,7 +27,7 @@ css/
   demo*.css             the live demos
 js/
   main.js               starts everything and decides which page is open
-  data/projects.js      all 20 projects: names, text, colours, holograms
+  data/projects.js      all 21 projects: names, text, colours, holograms
   ui/                   first screen, list, arrows, keyboard, swipe, page building
   demos/                one file per live demo
   scene/

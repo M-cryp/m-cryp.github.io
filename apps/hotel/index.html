@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Management System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+  <meta name="description" content="A hotel management system: 9 tables, 27 queries, reports and invoices, running in the browser.">
+</head>
+<body>
+<!-- Only in the online demo: shown while Python loads -->
+<div id="welcome"><div>
+  <h1>Hotel Management System</h1>
+  <p>A Database I course project: reservations, payments, reports and 27 ready queries.</p>
+  <p class="quiet">The guests are made up. Python and the database run inside this tab, so nothing you type is sent anywhere, and a refresh starts over.</p>
+  <progress max="3" value="0" aria-labelledby="step"></progress>
+  <p id="step" role="status">Loading Python</p>
+  <a href="../../hall/#hotel">Back to the portfolio</a>
+</div></div>
+<div class="smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ==================== Sidebar ==================== -->
+<aside class="sidebar">
+  <h1>Hotel Management System</h1>
+  <nav id="menu">
+    <h2>Hotel</h2>
+    <button data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+    <button data-page="entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Data Entry</button>
+    <button data-page="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Reports</button>
+    <button data-page="invoice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Invoice</button>
+    <h2>Database tools</h2>
+    <button data-page="queries"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Ready Queries</button>
+    <button data-page="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M13 18h6"/></svg>Free Query</button>
+    <button data-page="dictionary"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg>Data Dictionary</button>
+  </nav>
+  <p class="credit">Database I project<br><a class="portfolio" style="padding:0" href="../../hall/#hotel">Back to the portfolio</a></p>
+</aside>
+
+<main>
+  <div id="message" role="status" hidden></div>
+
+  <!-- ==================== 1) Home ==================== -->
+  <section id="home" class="page">
+    <h2>Dashboard</h2>
+    <div id="numbers" class="numbers"></div>
+    <div class="two">
+      <div class="card"><h3>Room revenue by type (EGP)</h3><div id="chart-type"></div></div>
+      <div class="card"><h3>Completed payments by month (EGP)</h3><div id="chart-month"></div></div>
+      <div class="card"><h3>Reservations by status</h3><div id="status-reservations"></div></div>
+      <div class="card"><h3>Rooms by status</h3><div id="status-rooms"></div></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2) Data Entry ==================== -->
+  <!-- data-api = the API address that saves the form -->
+  <!-- data-options = the list that fills the dropdown -->
+  <section id="entry" class="page" hidden>
+    <h2>Data Entry</h2>
+    <div id="tabs" class="tabs">
+      <button data-tab="tab-guest">Guest</button>
+      <button data-tab="tab-reservation">Reservation</button>
+      <button data-tab="tab-payment">Payment</button>
+      <button data-tab="tab-usage">Guest Services</button>
+      <button data-tab="tab-room">Room &amp; Type</button>
+      <button data-tab="tab-staff">Employee &amp; Service</button>
+    </div>
+
+    <div id="tab-guest" class="tab">
+      <form class="card" data-api="guests">
+        <h3>New guest</h3>
+        <div class="fields">
+          <label>First name * <input name="first_name" maxlength="50" required></label>
+          <label>Last name * <input name="last_name" maxlength="50" required></label>
+          <label>Phone <input name="phone" type="tel" maxlength="20"></label>
+          <label>Email <input name="email" type="email" maxlength="100"></label>
+          <label>National ID <input name="national_id" maxlength="20"></label>
+          <label>Address <input name="address" maxlength="255"></label>
+        </div>
+        <button class="primary">Save guest</button>
+      </form>
+      <div class="table" data-list="guests"></div>
+    </div>
+
+    <div id="tab-reservation" class="tab" hidden>
+      <form class="card" data-api="reservations" id="reservation-form">
+        <h3>New reservation</h3>
+        <p class="hint">A room that is already booked for the same dates cannot be booked again.</p>
+        <div class="fields">
+          <label>Guest * <select name="guest_id" data-options="guests" required></select></label>
+          <label>Employee <select name="employee_id" data-options="employees"></select></label>
+          <label class="check"><input name="online" type="checkbox"> Online booking (no employee)</label>
+          <label>Check-in * <input name="check_in" type="date" data-day="1" required></label>
+          <label>Check-out * <input name="check_out" type="date" data-day="3" required></label>
+          <label>Status
+            <select name="status"><option>Pending</option><option>Confirmed</option></select>
+          </label>
+          <label>Room * <select name="room_id" data-options="rooms" required></select></label>
+          <label>Number of guests <input name="guests_count" type="number" min="1" value="1" required></label>
+          <label>Price per night (EGP) <input name="price_per_night" type="number" min="0" step="0.01" required></label>
+        </div>
+        <button class="primary">Save reservation</button>
+      </form>
+
+      <form class="card" data-api="reservation-rooms">
+        <h3>Add another room to a reservation</h3>
+        <div class="fields">
+          <label>Reservation * <select name="reservation_id" data-options="open_reservations" required></select></label>
+          <label>Room * <select name="room_id" data-options="rooms" required></select></label>
+          <label>Number of guests <input name="guests_count" type="number" min="1" value="1" required></label>
+        </div>
+        <button class="primary">Add room</button>
+      </form>
+      <div class="table" data-list="reservations"></div>
+    </div>
+
+    <div id="tab-payment" class="tab" hidden>
+      <form class="card" data-api="payments">
+        <h3>New payment</h3>
+        <p class="hint">A reservation can be paid in several payments, such as a deposit and the balance.</p>
+        <div class="fields">
+          <label>Reservation * <select name="reservation_id" data-options="payable_reservations" required></select></label>
+          <label>Amount (EGP) * <input name="amount" type="number" min="1" step="0.01" value="1000" required></label>
+          <label>Payment date * <input name="payment_date" type="date" data-day="0" required></label>
+          <label>Method
+            <select name="method"><option>Cash</option><option>Credit Card</option><option>Debit Card</option><option>Bank Transfer</option><option>Mobile Wallet</option></select>
+          </label>
+          <label>Status
+            <select name="status"><option>Completed</option><option>Pending</option><option>Refunded</option><option>Failed</option></select>
+          </label>
+          <label>Transaction reference <input name="reference" maxlength="100"></label>
+        </div>
+        <button class="primary">Save payment</button>
+      </form>
+      <div class="table" data-list="payments"></div>
+    </div>
+
+    <div id="tab-usage" class="tab" hidden>
+      <form class="card" data-api="service-usage">
+        <h3>Add a service to a reservation</h3>
+        <p class="hint">The current price of the service is saved with the reservation.</p>
+        <div class="fields">
+          <label>Reservation * <select name="reservation_id" data-options="service_reservations" required></select></label>
+          <label>Service * <select name="service_id" data-options="services" required></select></label>
+          <label>Quantity <input name="quantity" type="number" min="1" value="1" required></label>
+          <label>Date * <input name="usage_date" type="date" data-day="0" required></label>
+        </div>
+        <button class="primary">Save service</button>
+      </form>
+      <div class="table" data-list="service-usage"></div>
+    </div>
+
+    <div id="tab-room" class="tab" hidden>
+      <div class="two">
+        <form class="card" data-api="room-types">
+          <h3>New room type</h3>
+          <div class="fields">
+            <label>Type name * <input name="type_name" maxlength="50" required></label>
+            <label>Description <input name="description"></label>
+            <label>Capacity <input name="capacity" type="number" min="1" value="2" required></label>
+            <label>Base price (EGP) <input name="base_price" type="number" min="0" step="0.01" value="1500" required></label>
+          </div>
+          <button class="primary">Save type</button>
+        </form>
+        <form class="card" data-api="rooms">
+          <h3>New room</h3>
+          <div class="fields">
+            <label>Room number * <input name="room_number" maxlength="10" required></label>
+            <label>Floor <input name="floor" type="number" min="0" value="1" required></label>
+            <label>Status
+              <select name="status"><option>Available</option><option>Occupied</option><option>Maintenance</option></select>
+            </label>
+            <label>Type * <select name="room_type_id" data-options="room_types" required></select></label>
+          </div>
+          <button class="primary">Save room</button>
+        </form>
+      </div>
+      <div class="table" data-list="rooms"></div>
+    </div>
+
+    <div id="tab-staff" class="tab" hidden>
+      <div class="two">
+        <form class="card" data-api="employees">
+          <h3>New employee</h3>
+          <div class="fields">
+            <label>First name * <input name="first_name" maxlength="50" required></label>
+            <label>Last name * <input name="last_name" maxlength="50" required></label>
+            <label>Job title
+              <select name="job_title"><option>Receptionist</option><option>Reservations Agent</option><option>Front Office Manager</option><option>Accountant</option><option>Concierge</option><option>Housekeeping Supervisor</option></select>
+            </label>
+            <label>Email <input name="email" type="email" maxlength="100"></label>
+            <label>Phone <input name="phone" type="tel" maxlength="20"></label>
+            <label>Hire date * <input name="hire_date" type="date" data-day="0" required></label>
+          </div>
+          <button class="primary">Save employee</button>
+        </form>
+        <form class="card" data-api="services">
+          <h3>New service</h3>
+          <div class="fields">
+            <label>Service name * <input name="service_name" maxlength="100" required></label>
+            <label>Description <input name="description"></label>
+            <label>Unit price (EGP) <input name="unit_price" type="number" min="0" step="0.01" value="200" required></label>
+          </div>
+          <button class="primary">Save service</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3) Ready Queries ==================== -->
+  <section id="queries" class="page" hidden>
+    <h2>Ready Queries</h2>
+    <label>Choose a query <select id="query-select"></select></label>
+    <p id="query-description"></p>
+    <pre id="query-sql"></pre>
+    <div class="actions">
+      <button id="query-run" class="primary">Run query</button>
+      <button id="query-csv" hidden>Download CSV</button>
+    </div>
+    <p id="query-note" class="hint" hidden></p>
+    <div id="query-result" class="table"></div>
+  </section>
+
+  <!-- ==================== 4) Free Query ==================== -->
+  <section id="free" class="page" hidden>
+    <h2>Free Query</h2>
+    <p class="hint">Write any SELECT. Commands that change the data are rejected.</p>
+    <label>Example <select id="free-example"></select></label>
+    <label>SQL <textarea id="free-sql" rows="7" spellcheck="false"></textarea></label>
+    <button id="free-run" class="primary">Run</button>
+    <div id="free-result" class="table"></div>
+  </section>
+
+  <!-- ==================== 5) Reports ==================== -->
+  <section id="reports" class="page" hidden>
+    <h2>Reports</h2>
+    <label>Choose a report <select id="report-select"></select></label>
+    <div class="actions">
+      <button id="report-run" class="primary">Show report</button>
+      <button id="report-csv" hidden>Download CSV</button>
+      <button id="report-excel" hidden>Download Excel</button>
+    </div>
+    <div id="report-result" class="table"></div>
+  </section>
+
+  <!-- ==================== 6) Data Dictionary ==================== -->
+  <section id="dictionary" class="page" hidden>
+    <h2>Data Dictionary</h2>
+    <p class="hint">The structure of the 9 database tables (3NF / 4NF), read directly from the database.</p>
+    <label>Table <select id="table-select"></select></label>
+    <div id="table-columns" class="table"></div>
+    <h3>Rows in each table</h3>
+    <div id="table-counts" class="table"></div>
+  </section>
+
+  <!-- ==================== 7) Invoice ==================== -->
+  <section id="invoice" class="page" hidden>
+    <h2>Invoice</h2>
+    <label>Reservation <select id="invoice-select"></select></label>
+    <div class="actions"><button id="invoice-print" class="primary">Print or save as PDF</button></div>
+    <div id="invoice-paper" class="card">
+      <div id="invoice-header" class="invoice-header"></div>
+      <h3>Rooms</h3>
+      <div id="invoice-rooms" class="table"></div>
+      <h3>Services</h3>
+      <div id="invoice-services" class="table"></div>
+      <h3>Payments</h3>
+      <div id="invoice-payments" class="table"></div>
+      <h3>Summary (EGP)</h3>
+      <div id="invoice-totals" class="invoice-totals"></div>
+      <p class="hint">Only completed payments are counted as paid.</p>
+    </div>
+  </section>
+</main>
+
+<script src="demo.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
