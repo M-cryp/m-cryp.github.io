@@ -7,7 +7,7 @@
   const waiting = new Map();
   let lastId = 0;
 
-  const server = new Worker('server.js?1', { type: 'module' });
+  const server = new Worker('server.js?2', { type: 'module' });
   const realFetch = window.fetch;
   window.fetch = (path, options = {}) => {
     if (!String(path).startsWith('/api')) return realFetch(path, options);

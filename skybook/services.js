@@ -108,7 +108,7 @@ async function openChange(id) {
   $("changeNow").innerHTML = `${flightPath(booking.flight)}<div class="muted">Your flight now: ${safe(booking.flight.flightNumber)}, ${time(booking.flight.departureTime)}, ${money(booking.totalPrice)}</div>`;
   $("changeList").innerHTML = flights.length === 0 ? `<p class="card">There are no other flights on this route now.</p>` : flights.map((f) => {
     const difference = f.newTotal - booking.totalPrice;
-    const text = difference > 0 ? `Pay ${money(difference)} more` : difference < 0 ? `${money(-difference)} back to your wallet` : "Same price";
+    const text = difference > 0 ? `${money(difference)} from your wallet` : difference < 0 ? `${money(-difference)} back to your wallet` : "Same price";
     return `<div class="card item">
       <div>${flightPath(f)}<div class="muted">${safe(f.flightNumber)}, ${time(f.departureTime)}, ${duration(f.minutes)}</div></div>
       <div class="side"><span class="${difference > 0 ? "minus" : "plus"}">${text}</span>

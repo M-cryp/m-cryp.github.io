@@ -6,7 +6,7 @@ let answer;
 const ready = (async () => {
   const [python, bundle] = await Promise.all([
     loadPyodide(),
-    fetch('backend.zip?1').then((response) => response.arrayBuffer()),
+    fetch('backend.zip?2').then((response) => response.arrayBuffer()),
   ]);
   postMessage({ step: 1 });
   python.unpackArchive(bundle, 'zip', { extractDir: '/home/pyodide' });

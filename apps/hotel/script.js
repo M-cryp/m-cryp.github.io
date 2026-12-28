@@ -145,7 +145,9 @@ function fillSelect(select, items) {      // items = [[value, text], ...]
 }
 
 function downloadCsv(rows, fileName) {
-  const cell = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  // Text that starts with = + - @ would run as a formula in Excel, so it gets a ' first
+  const safe = (v) => typeof v === "string" ? v.replace(/^[=+\-@]/, "'$&") : v ?? "";
+  const cell = (v) => `"${String(safe(v)).replaceAll('"', '""')}"`;
   const lines = [Object.keys(rows[0]), ...rows.map(Object.values)].map((r) => r.map(cell).join(","));
   const link = element("a");
   link.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" }));
